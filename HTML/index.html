@@ -5,27 +5,60 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css"
+    />
   </head>
   <body>
     <section class="header">
-        <nav>
-            <a href="index.html"> Hello </a>
-            <div class="nav-links">
-                <ul>
-                    <li><a href="">HOME</a></li>
-                    <li><a href="">ABOUT</a></li>
-                    <li><a href="">COURSE</a></li>
-                    <li><a href="">BLOG</a></li>
-                    <li><a href="">CONTACT</a></li>
-                </ul>
-            </div>
-        </nav>
-
-        <div class="text-box">
-            <h1>ABHAYJIT SINGH GULATI</h1>
-            <p>illem pollum random random</p>
+      <nav>
+        <a href="index.html"> Hello </a>
+        <div class="nav-links" id="navLinks">
+          <i class="fa fa-times" onclick="hideMenu()"></i>
+          <ul>
+            <li><a href="">HOME</a></li>
+            <li><a href="">ABOUT</a></li>
+            <li><a href="">COURSE</a></li>
+            <li><a href="">BLOG</a></li>
+            <li><a href="">CONTACT</a></li>
+          </ul>
         </div>
+        <i class="fa fa-bars" onclick="showMenu()"></i>
+      </nav>
+
+      <div class="text-box">
+        <h1>ABHAYJIT SINGH GULATI</h1>
+        <p>illem pollum random random</p>
+        <a href="" class="hero-btn">Learn more</a>
+      </div>
     </section>
+
+    <!--Course-->
+    <section class="course">
+      <h1>Course undertaken</h1>
+      <p>Lorem ipsum blah blah blah</p>
+      <article class="courses-cards">
+        <p>IT110</p>
+        <p>IT200</p>
+        <p>IT201</p>
+        <p>IT202</p>
+      </article>
+
+    </section>
+
+    <!--Javascript for toggling-->
+    <script>
+      var navLinks = document.getElementById("navLinks");
+
+      function showMenu() {
+        navLinks.style.right = "0";
+      }
+      function hideMenu() {
+        navLinks.style.right = "-150px";
+      }
+    </script>
   </body>
 </html>
+
