@@ -1,14 +1,8 @@
 import '../styles/LandingPage.css';
 import { ChevronDown, Menu, Code } from 'lucide-react';
 
-export default function PortfolioHero() {
-    const scrollToNext = () => {
-        const nextSection = document.getElementById('next-section');
-        if (nextSection) {
-            nextSection.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
 
+export default function LandingPage() {
     return (
         <div className="portfolio-hero">
             {/* Animated background elements */}
@@ -48,7 +42,7 @@ export default function PortfolioHero() {
                     <button className="btn-primary">View My Work</button>
                     {/* Scroll down arrow */}
                     <div className="scroll-indicator">
-                        <button onClick={scrollToNext} className="scroll-btn">
+                        <button className="scroll-btn">
                             <div className="icon-bounce">
                                 <ChevronDown size={14} />
                             </div>

@@ -1,4 +1,4 @@
-/* Reset styles to remove default browser margins/padding */
+/* Reset styles to remove default browser margins/padding
 * {
   margin: 0;
   padding: 0;
@@ -17,11 +17,7 @@ body {
   position: relative;
 }
 
-/* Ensure no gaps around the main container */
-#root, .App, main, div {
-  margin: 0;
-  padding: 0;
-}
+
 
 /* Custom properties for consistent theming */
 :root {
@@ -45,7 +41,7 @@ body {
   min-height: 100vh;
   margin: 0;
   padding: 0;
-  position: absolute;
+  position: relative;
   left: 0;
   top: 0;
   background: 
