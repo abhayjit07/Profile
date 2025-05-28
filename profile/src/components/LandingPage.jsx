@@ -17,7 +17,7 @@ export default function LandingPage() {
                 <div className="nav-content">
                     <div className="nav-links">
                         <a href="#projects">Projects</a>
-                        <a href="#skills">Skills</a>
+                        <a href="#skills">Experience</a>
                         <a href="#contact">Contact</a>
                     </div>
 

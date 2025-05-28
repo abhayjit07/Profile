@@ -8,10 +8,10 @@ const projects = [
     link: 'https://github.com/abhayjit07/Drug-Drug-Interaction-and-Alternate-Recommendation-System'
   },
   {
-    title: 'Medical Image Classifier',
+    title: 'Folder-Management-Autonomous-Builders-Hack',
     description: 'CNN-based deep learning model to detect pneumonia from chest X-rays with high accuracy.',
     tags: ['CNN', 'PyTorch', 'Medical Imaging'],
-    link: 'https://github.com/yourusername/medical-image-classifier'
+    link: 'https://github.com/abhayjit07/Folder-Management-Autonomous-Builders-Hack'
   },
   {
     title: 'Patient Dashboard',
