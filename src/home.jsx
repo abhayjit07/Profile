@@ -3,6 +3,7 @@ import './App.css';
 import LandingPage from './components/LandingPage';
 import ProjectsPage from './components/ProjectPage';
 import ExperiencePage from './components/ExperiencePage';
+import ContactPage from './components/ContactPage';
 
 function HomePage() {
  
@@ -11,6 +12,7 @@ function HomePage() {
         <LandingPage />  
         <ProjectsPage />
         <ExperiencePage />
+        <ContactPage />
     </div>
   );
 }
