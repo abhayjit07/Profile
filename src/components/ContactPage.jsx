@@ -62,19 +62,11 @@ const ContactPage = () => {
                 </div>
                 <div className="info-content">
                   <h3>Email</h3>
-                  <p>abhaygulatii@gmail.com</p>
+                  <p>singhabhayjit07@gmail.com</p>
                 </div>
               </div>
 
-              <div className="info-item">
-                <div className="info-icon">
-                  <Phone size={20} />
-                </div>
-                <div className="info-content">
-                  <h3>Phone</h3>
-                  <p>+1 (555) 123-4567</p>
-                </div>
-              </div>
+        
 
               <div className="info-item">
                 <div className="info-icon">
@@ -88,14 +80,11 @@ const ContactPage = () => {
             </div>
 
             <div className="social-links">
-              <a href="#" className="social-link">
+              <a href="https://github.com/abhayjit07" className="social-link">
                 <Github size={20} />
               </a>
-              <a href="#" className="social-link">
+              <a href="https://www.linkedin.com/in/abhayjit-singh-gulati" className="social-link">
                 <Linkedin size={20} />
-              </a>
-              <a href="#" className="social-link">
-                <Twitter size={20} />
               </a>
             </div>
           </div>
