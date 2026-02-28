@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import MatrixRain from "../components/MatrixRain";
 import NavBar from "../components/NavBar";
 
 // ─── Shared CSS ───────────────────────────────────────────────────────────────
@@ -286,37 +285,6 @@ const PROJECTS = [
   },
 ];
 
-// Classified vault projects (red pill only)
-const CLASSIFIED_PROJECTS = [
-  {
-    id: "CLF-Ω01", clearance: "EYES ONLY",
-    title: "[REDACTED] — Autonomous Exploit Synthesizer",
-    desc: "Experimental LLM-guided system that generates proof-of-concept exploits from CVE descriptions. Never deployed. Research use only.",
-    stack: ["Python", "GPT-4", "Ghidra", "LLVM"],
-    year: "2024", status: "ARCHIVED",
-  },
-  {
-    id: "CLF-Ω02", clearance: "CLASSIFIED",
-    title: "Project RABBIT — Emergent Agent Collective",
-    desc: "Multi-agent system where LLM agents self-organize into hierarchies with emergent task decomposition. Exhibited unexpected goal drift after 72h.",
-    stack: ["JAX", "Ray", "Redis", "Rust"],
-    year: "2024", status: "SUSPENDED",
-  },
-  {
-    id: "CLF-Ω03", clearance: "TOP SECRET",
-    title: "MORPHEUS-NET — Dreamstate Diffusion",
-    desc: "Latent diffusion model trained exclusively on EEG signals during REM sleep. Reconstructs visual imagery from brain signals with 61% coherence.",
-    stack: ["PyTorch", "EEG-lib", "CUDA", "NumPy"],
-    year: "2023", status: "ACTIVE",
-  },
-  {
-    id: "CLF-Ω04", clearance: "CLASSIFIED",
-    title: "ShadowFS — Steganographic File System",
-    desc: "Plausibly deniable file system that hides encrypted volumes inside JPEG noise. Undetectable by current forensic tools.",
-    stack: ["C", "FUSE", "libgcrypt", "Python"],
-    year: "2023", status: "DEPLOYED",
-  },
-];
 
 // ─── Status Badge ─────────────────────────────────────────────────────────────
 function StatusBadge({ status }) {
@@ -423,253 +391,7 @@ function ProjectCard({ project, index }) {
   );
 }
 
-// ─── Classified Card ──────────────────────────────────────────────────────────
-function ClassifiedCard({ project, index, revealed }) {
-  const [hover, setHover] = useState(false);
-  const clearanceColors = {
-    "EYES ONLY":  "#facc15",
-    "CLASSIFIED": "#f87171",
-    "TOP SECRET": "#ff0000",
-  };
-  const cc = clearanceColors[project.clearance] || "#f87171";
 
-  return (
-    <div
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      style={{
-        background: hover ? "rgba(180,0,0,0.06)" : "rgba(0,0,0,0.85)",
-        border: `1px solid ${hover ? "rgba(255,60,60,0.5)" : "rgba(180,0,0,0.25)"}`,
-        padding: "28px 24px", position: "relative", overflow: "hidden",
-        transition: "all 0.35s", cursor: "pointer",
-        display: "flex", flexDirection: "column", gap: "14px",
-        opacity: revealed ? 1 : 0,
-        transform: revealed ? "translateY(0)" : "translateY(20px)",
-        transitionDelay: `${index * 120}ms`,
-      }}
-    >
-      {/* Animated scanline on hover */}
-      {hover && (
-        <div style={{
-          position: "absolute", left: 0, right: 0, height: "2px",
-          background: "rgba(255,0,0,0.2)",
-          animation: "scanline 1.5s linear infinite",
-          pointerEvents: "none",
-        }}/>
-      )}
-
-      {/* Redacted diagonal watermark */}
-      <div style={{
-        position: "absolute", top: "50%", left: "50%",
-        transform: "translate(-50%,-50%) rotate(-30deg)",
-        fontSize: "3.5rem", fontWeight: 900,
-        color: "rgba(180,0,0,0.06)", letterSpacing: "0.05em",
-        pointerEvents: "none", userSelect: "none", whiteSpace: "nowrap",
-      }}>CLASSIFIED</div>
-
-      {/* TL corner */}
-      <div style={{ position:"absolute",top:0,left:0,width:16,height:16,borderTop:`1px solid ${hover?"#ff4444":"rgba(180,0,0,0.4)"}`,borderLeft:`1px solid ${hover?"#ff4444":"rgba(180,0,0,0.4)"}`,transition:"border-color 0.3s" }}/>
-      <div style={{ position:"absolute",bottom:0,right:0,width:16,height:16,borderBottom:`1px solid ${hover?"#ff4444":"rgba(180,0,0,0.4)"}`,borderRight:`1px solid ${hover?"#ff4444":"rgba(180,0,0,0.4)"}`,transition:"border-color 0.3s" }}/>
-
-      {/* Header */}
-      <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", gap:"8px" }}>
-        <span style={{ fontSize:"0.58rem", color:"rgba(180,0,0,0.6)", letterSpacing:"0.15em" }}>{project.id}</span>
-        <span style={{
-          fontSize: "0.55rem", letterSpacing: "0.2em",
-          color: cc, border: `1px solid ${cc}`,
-          padding: "2px 8px", textTransform: "uppercase",
-          textShadow: `0 0 8px ${cc}`,
-          animation: project.clearance === "TOP SECRET" ? "flicker 3s infinite" : "none",
-        }}>⚠ {project.clearance}</span>
-      </div>
-
-      {/* Title with glitch */}
-      <h3 className={hover ? "glitch glitch-hard" : "glitch"} data-text={project.title} style={{
-        fontSize: "0.95rem", fontWeight: 400,
-        color: hover ? "#ff6666" : "#cc2222",
-        textShadow: hover ? "0 0 12px rgba(255,0,0,0.5)" : "none",
-        transition: "all 0.3s", letterSpacing: "0.04em",
-      }}>{project.title}</h3>
-
-      {/* Status */}
-      <StatusBadge status={project.status} />
-
-      {/* Description */}
-      <p style={{ fontSize: "0.73rem", color: "#6b3030", lineHeight: 1.8, flexGrow: 1 }}>
-        {project.desc}
-      </p>
-
-      {/* Stack */}
-      <div style={{ display:"flex", flexWrap:"wrap", gap:"6px" }}>
-        {project.stack.map(t => (
-          <span key={t} style={{
-            fontSize: "0.58rem", color: "#ff4444",
-            border: "1px solid rgba(255,0,0,0.2)",
-            padding: "2px 7px", letterSpacing: "0.08em",
-          }}>{t}</span>
-        ))}
-      </div>
-
-      {/* Footer */}
-      <div style={{
-        display:"flex", justifyContent:"space-between",
-        borderTop: "1px solid rgba(180,0,0,0.15)",
-        paddingTop:"12px", fontSize:"0.6rem", color:"rgba(180,0,0,0.5)",
-        letterSpacing:"0.1em",
-      }}>
-        <span>{project.year}</span>
-        <span style={{ color: hover ? "#ff4444" : "rgba(180,0,0,0.4)", transition:"color 0.2s" }}>ACCESS RESTRICTED →</span>
-      </div>
-    </div>
-  );
-}
-
-// ─── Classified Vault Page ────────────────────────────────────────────────────
-function ClassifiedVault({ onExit }) {
-  const [phase, setPhase] = useState("glitch"); // glitch → reveal → content
-  const [revealed, setRevealed] = useState(false);
-  const [linesDone, setLinesDone] = useState(0);
-
-  const BOOT_LINES = [
-    "> DECRYPTING VAULT_LAYER_3...",
-    "> BYPASSING AUTHORIZATION MATRIX...",
-    "> CLEARANCE: OMEGA-LEVEL GRANTED.",
-    "> LOADING CLASSIFIED REPOSITORY...",
-    "> WARNING: THIS SESSION IS BEING LOGGED.",
-  ];
-
-  useEffect(() => {
-    if (phase === "glitch") {
-      const t = setTimeout(() => setPhase("boot"), 900);
-      return () => clearTimeout(t);
-    }
-  }, [phase]);
-
-  useEffect(() => {
-    if (linesDone >= BOOT_LINES.length) {
-      const t = setTimeout(() => { setPhase("content"); setRevealed(true); }, 600);
-      return () => clearTimeout(t);
-    }
-  }, [linesDone]);
-
-  return (
-    <div style={{
-      position: "fixed", inset: 0, zIndex: 700,
-      background: "#000", overflow: "auto",
-    }}>
-      <MatrixRain opacity={0.35} color="#ff0000" />
-
-      {/* Glitch flash intro */}
-      {phase === "glitch" && (
-        <div style={{
-          position: "fixed", inset: 0, zIndex: 10,
-          display: "flex", alignItems: "center", justifyContent: "center",
-          background: "#000",
-        }}>
-          <div className="glitch glitch-hard" data-text="ACCESS GRANTED" style={{
-            fontSize: "clamp(2rem, 8vw, 5rem)",
-            color: "#ff0000",
-            textShadow: "0 0 40px rgba(255,0,0,0.8), 0 0 80px rgba(255,0,0,0.4)",
-            letterSpacing: "0.1em",
-            animation: "flicker 0.3s infinite",
-          }}>ACCESS GRANTED</div>
-        </div>
-      )}
-
-      {/* Boot sequence */}
-      {(phase === "boot" || phase === "content") && (
-        <div style={{
-          position: "relative", zIndex: 2,
-          padding: "80px 48px 40px",
-          maxWidth: "900px", margin: "0 auto",
-        }}>
-
-          {/* Boot lines */}
-          {phase === "boot" && (
-            <div style={{ marginBottom: "40px" }}>
-              {BOOT_LINES.map((line, i) => (
-                <div key={i} style={{
-                  fontSize: "0.72rem", color: "#cc2222",
-                  letterSpacing: "0.12em", lineHeight: "2.4",
-                  opacity: linesDone >= i ? 1 : 0,
-                }}>
-                  {linesDone >= i && (
-                    <TypedLine text={line} speed={28} onDone={() => setLinesDone(n => Math.max(n, i + 1))} />
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Vault content */}
-          {phase === "content" && (
-            <>
-              {/* Header */}
-              <div style={{ marginBottom: "48px", borderBottom: "1px solid rgba(180,0,0,0.3)", paddingBottom: "32px" }}>
-                <p style={{ fontSize:"0.65rem", color:"rgba(180,0,0,0.6)", letterSpacing:"0.3em", marginBottom:"12px" }}>
-                  &gt; VAULT_ACCESS: OMEGA-CLEARANCE // SESSION_LOGGED
-                </p>
-                <h1 className="glitch" data-text="CLASSIFIED ARCHIVE" style={{
-                  fontSize: "clamp(1.8rem, 5vw, 3.5rem)", fontWeight: 400,
-                  color: "#ff2222",
-                  textShadow: "0 0 30px rgba(255,0,0,0.5), 0 0 60px rgba(255,0,0,0.2)",
-                  letterSpacing: "0.08em", marginBottom: "16px",
-                }}>CLASSIFIED ARCHIVE</h1>
-                <p style={{ fontSize:"0.76rem", color:"#6b3030", lineHeight: 1.8, maxWidth: "560px" }}>
-                  Experimental and unreleased projects. These exist outside the public repository.
-                  Some are suspended. Some are dangerous. All are real.
-                </p>
-              </div>
-
-              {/* Warning banner */}
-              <div style={{
-                border: "1px solid rgba(255,0,0,0.3)",
-                background: "rgba(255,0,0,0.04)",
-                padding: "16px 20px",
-                marginBottom: "40px",
-                display: "flex", alignItems: "center", gap: "12px",
-                animation: "pulse-red 3s ease infinite",
-              }}>
-                <span style={{ fontSize: "1.2rem", animation: "flicker 2s infinite" }}>⚠</span>
-                <span style={{ fontSize: "0.68rem", color: "#f87171", letterSpacing: "0.12em" }}>
-                  UNAUTHORIZED DISCLOSURE OF THESE PROJECTS IS PROHIBITED UNDER SECTION 7, CLAUSE Ω
-                </span>
-              </div>
-
-              {/* Classified grid */}
-              <div style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-                gap: "1px", background: "rgba(180,0,0,0.15)",
-                marginBottom: "60px",
-              }}>
-                {CLASSIFIED_PROJECTS.map((p, i) => (
-                  <ClassifiedCard key={p.id} project={p} index={i} revealed={revealed} />
-                ))}
-              </div>
-
-              {/* Exit — blue pill */}
-              <div style={{
-                display: "flex", flexDirection: "column",
-                alignItems: "center", gap: "24px",
-                borderTop: "1px solid rgba(180,0,0,0.2)",
-                paddingTop: "48px", paddingBottom: "80px",
-              }}>
-                <p style={{ fontSize:"0.68rem", color:"rgba(180,0,0,0.5)", letterSpacing:"0.2em" }}>
-                  &gt; RETURN_TO_SURFACE.exe
-                </p>
-                <Pill variant="blue" onClick={onExit} />
-                <p style={{ fontSize:"0.6rem", color:"#1a1a1a", letterSpacing:"0.15em", marginTop:"8px" }}>
-                  You've seen enough. Go back.
-                </p>
-              </div>
-            </>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
 
 // ─── Blue Pill Exit Sequence ──────────────────────────────────────────────────
 function BluePillExit({ onDone }) {
@@ -730,7 +452,6 @@ export default function ProjectsPage({ onNavigate }) {
   const [showPillModal, setShowPillModal] = useState(false);
   const [showVault, setShowVault] = useState(false);
   const [showBlueExit, setShowBlueExit] = useState(false);
-  const [headerDone, setHeaderDone] = useState(false);
 
   const navigate = onNavigate || ((page) => console.log("Navigate to:", page));
 
@@ -749,7 +470,9 @@ export default function ProjectsPage({ onNavigate }) {
 
   const handleRedPill = () => {
     setShowPillModal(false);
-    setTimeout(() => setShowVault(true), 300);
+    setTimeout(() => {
+      window.location.href = "/funprojects";
+    }, 300);
   };
 
   const handleBluePill = () => {
@@ -770,7 +493,6 @@ export default function ProjectsPage({ onNavigate }) {
   return (
     <>
       <style>{GLOBAL_CSS}</style>
-      <MatrixRain opacity={0.45} />
       <NavBar onNavigate={navigate} />
 
       <main style={{ position:"relative", zIndex:1, minHeight:"100vh" }}>
@@ -801,36 +523,6 @@ export default function ProjectsPage({ onNavigate }) {
             A selection of systems, tools, and research prototypes built across
             AI, embedded systems, full-stack engineering, and cryptography.
           </p>
-
-          {/* Pill CTA row */}
-          <div style={{
-            display:"flex", alignItems:"center", gap:"20px",
-            animation:"fadeInUp 0.6s ease 0.2s both", flexWrap:"wrap",
-          }}>
-            <div style={{
-              fontSize:"0.68rem", color:"#2a4d33", letterSpacing:"0.15em",
-              border:"1px solid rgba(0,255,65,0.12)", padding:"10px 18px",
-              display:"flex", alignItems:"center", gap:"10px",
-            }}>
-              <span style={{ animation:"flicker 3s infinite" }}>◈</span>
-              <span>CLASSIFIED PROJECTS EXIST BEYOND THIS PAGE</span>
-            </div>
-            <button
-              onClick={() => setShowPillModal(true)}
-              style={{
-                background:"none",
-                border:"1px solid rgba(248,113,113,0.4)",
-                color:"#f87171", fontSize:"0.68rem",
-                letterSpacing:"0.15em", padding:"10px 20px",
-                cursor:"pointer", textTransform:"uppercase",
-                transition:"all 0.2s",
-              }}
-              onMouseEnter={e => { e.target.style.background="rgba(248,113,113,0.08)"; e.target.style.boxShadow="0 0 20px rgba(248,113,113,0.2)"; }}
-              onMouseLeave={e => { e.target.style.background="none"; e.target.style.boxShadow="none"; }}
-            >
-              ⬡ Choose Your Pill →
-            </button>
-          </div>
         </section>
 
         {/* ── Filter Bar ── */}
@@ -926,13 +618,6 @@ export default function ProjectsPage({ onNavigate }) {
           textAlign:"center",
           position:"relative", zIndex:1,
         }}>
-          <p style={{ fontSize:"0.65rem", color:"#2a4d33", letterSpacing:"0.25em", marginBottom:"12px" }}>
-            &gt; YOU'VE SEEN THE PUBLIC RECORD
-          </p>
-          <p style={{ fontSize:"0.82rem", color:"#4a7c59", marginBottom:"36px", lineHeight:1.8 }}>
-            Some projects never make it to GitHub.<br/>
-            The ones that matter most are hidden.
-          </p>
           <button
             onClick={() => setShowPillModal(true)}
             style={{

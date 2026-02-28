@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 
-function MatrixRain({ opacity = 0.1 }) {
+function MatrixRain() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -15,30 +15,36 @@ function MatrixRain({ opacity = 0.1 }) {
     resize();
     window.addEventListener("resize", resize);
 
-    const chars =
-      "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF><=/\\|{}[]";
-    const fontSize = 22; // Increased font size for less density
+    const chars = "Kachowwwww";
+    const fontSize = 14;
     let cols = Math.floor(canvas.width / fontSize);
-    let drops = Array(Math.floor(cols * 0.7)).fill(1).map(() => Math.random() * -100); // Fewer drops
+    // 30% of columns, spaced evenly across the screen
+    let activeIndices = Array.from({length: cols}, (_, i) => i).filter(() => Math.random() < 0.3);
+    let drops = activeIndices.map(() => Math.random() * -200);
 
     const draw = () => {
-      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillStyle = "rgba(0,0,0,0.05)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      cols = Math.floor(canvas.width / fontSize);
-      while (drops.length < cols) drops.push(Math.random() * -100);
 
-      for (let i = 0; i < cols; i++) {
+      for (let i = 0; i < activeIndices.length; i++) {
         const char = chars[Math.floor(Math.random() * chars.length)];
+        const x = activeIndices[i] * fontSize;
         const y = drops[i] * fontSize;
-        ctx.fillStyle = "#ffffff";
+
+        // Bright leading character
+        ctx.fillStyle = "rgba(0, 255, 65, 0.9)";
         ctx.font = `bold ${fontSize}px monospace`;
-        ctx.fillText(char, i * fontSize, y);
-        ctx.fillStyle = i % 7 === 0 ? "#00ff41" : "#008f11";
+        ctx.fillText(char, x, y);
+
+        // Dimmer trail character just behind
+        ctx.fillStyle = "rgba(0, 180, 40, 0.35)";
         ctx.font = `${fontSize}px monospace`;
-        ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * fontSize, y - fontSize);
-        if (y > canvas.height && Math.random() > 0.975) drops[i] = 0;
-        drops[i] += 0.5;
+        ctx.fillText(chars[Math.floor(Math.random() * chars.length)], x, y - fontSize * 2);
+
+        if (y > canvas.height && Math.random() > 0.98) drops[i] = 0;
+        drops[i] += 0.4;
       }
+
       animId = requestAnimationFrame(draw);
     };
 
@@ -55,11 +61,11 @@ function MatrixRain({ opacity = 0.1 }) {
       style={{
         position: "fixed", top: 0, left: 0,
         width: "100%", height: "100%",
-        opacity, zIndex: 0, pointerEvents: "none",
+        opacity: 0.2,
+        zIndex: 0, pointerEvents: "none",
       }}
     />
   );
 }
-
 
 export default MatrixRain;

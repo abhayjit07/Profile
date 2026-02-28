@@ -3,10 +3,9 @@ import { Link, useLocation } from "react-router-dom";
 
 const NAV_LINKS = [
   { label: "Home", path: "/" },
-  { label: "Projects", path: "/projects" },
   { label: "About", path: "/about" },
+  { label: "Projects", path: "/projects" },
   { label: "Research", path: "/research" },
-  { label: "Publications", path: "/publications" },
   { label: "Contact", path: "/contact" },
 ];
 
