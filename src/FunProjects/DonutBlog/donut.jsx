@@ -1,5 +1,10 @@
 import React, { use } from "react";
 import { useState, useEffect, useRef } from "react";
+import Ornament from "./helpers/ornament";
+import SectionDivider from "./helpers/sectoindivider";
+import Section from "./helpers/section";
+import CircleCanvas from "./helpers/circleCanvas";
+import RotationCanvas from "./helpers/rotationCanvas";
 
 const GLOBAL_STYLE = `
   *, *::before, *::after { box-sizing: border-box !important; }
@@ -15,31 +20,6 @@ const GLOBAL_STYLE = `
 `;
 
 export default function DonutBlog() {
-
-  const canvasRef = useRef(null);
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-
-    // Draw circle using parametric equations
-
-    const cx = canvas.width / 2;
-    const cy = canvas.height / 2;
-    const r = 10;
-    ctx.beginPath();
-    for (let i = 1; i <= 360; i++) {
-      const theta = (i * Math.PI) / 180;
-      const x = cx + r * Math.cos(theta); // x = r·cos(θ)
-      const y = cy - r * Math.sin(theta); // y = r·sin(θ)  [canvas y is flipped]
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = "#2c2416";
-    ctx.lineWidth = 1;
-    ctx.stroke();
-  }, []);
-
-
   return (
     <>
       <style>{GLOBAL_STYLE}</style>
@@ -131,7 +111,7 @@ export default function DonutBlog() {
           </p>
 
           <SectionDivider number="1" />
-          <Section title="The Math Behind the Donut">
+          <Section title="Round and Round">
             The maths is quite elegant actually and forced me to revisit quite a few of my highschool mathematics. 
             I took inspiration from https://www.a1k0n.net/2011/07/20/donut-math.html
 
@@ -143,24 +123,29 @@ export default function DonutBlog() {
             <br/><br/>
              where θ is the angle parameter that varies from 0 to 2π. https://www.youtube.com/shorts/-eXkjOvKNZo
 
-            <canvas
-              ref={canvasRef}
-              width={200}
-              height={50}
-              style={{ display: "block", width: "100%", height: "auto" }}
-            />
-             
-            <Placeholder text="Coming soon: parametric equations, rotation matrices, and projection diagrams." />
+            <CircleCanvas />
           </Section>
 
           <SectionDivider number="2" />
-          <Section title="Rendering ASCII in React">
-            <Placeholder text="Coming soon: code samples, pre-block rendering, and typographic tricks." />
+          <Section title="Answer to the universe: Rotation Matrices">
+                To make the donut spin, we need to rotate the points in 3D space. This is where rotation matrices come in.
+                A rotation in 3D can be represented by a 3x3 matrix. For example, a rotation around the X-axis by an angle α can be represented as:
+                <br/><br/>
+                | 1      0           0     |
+                <br/>
+                | 0   cos(α)   -sin(α) |
+                <br/>
+                | 0   sin(α)    cos(α) |
+                <br/><br/>
+                Similarly, we can define rotation matrices for the Y and Z axes. By applying these rotations to the points of our donut, we can create the illusion of it spinning in 3D space.
+                <RotationCanvas />
+            {/* adding canvas to show rotation matrices here */}
+    
           </Section>
 
           <SectionDivider number="3" />
           <Section title="Animation and Interactivity">
-            <Placeholder text="Coming soon: animation loops, requestAnimationFrame, and user controls." />
+
           </Section>
 
           {/* Conclusion */}
@@ -213,71 +198,5 @@ export default function DonutBlog() {
         <div style={{ height: "5px", background: "#2c2416" }} />
       </div>
     </>
-  );
-}
-
-function Ornament() {
-  return (
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "16px", margin: "18px 0" }}>
-      <div style={{ height: "1px", background: "#2c2416", width: "60px" }} />
-      <span style={{ color: "#c49a2c", fontSize: "1rem" }}>✦</span>
-      <div style={{ height: "1px", background: "#2c2416", width: "60px" }} />
-    </div>
-  );
-}
-
-function SectionDivider({ number }) {
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: "14px", margin: "40px 0 28px" }}>
-      <span style={{
-        fontFamily: "'Courier New', monospace",
-        fontSize: "0.6rem",
-        color: "#f0ebe0",
-        background: "#2c2416",
-        padding: "3px 10px",
-        letterSpacing: "0.15em",
-      }}>
-        § {number}
-      </span>
-      <div style={{ flex: 1, height: "1.5px", background: "#2c2416" }} />
-    </div>
-  );
-}
-
-function Section({ title, children }) {
-  return (
-    <div style={{ marginBottom: "12px" }}>
-      <h2 style={{
-        fontFamily: "'Georgia', serif",
-        fontSize: "1.25rem",
-        fontWeight: 700,
-        color: "#2c2416",
-        letterSpacing: "0.04em",
-        margin: "0 0 16px",
-      }}>
-        {title}
-      </h2>
-      <div style={{ color: "#4a3c2c", fontSize: "0.9rem", lineHeight: 1.85 }}>
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function Placeholder({ text }) {
-  return (
-    <div style={{
-      border: "1.5px dashed #b0a090",
-      padding: "20px 24px",
-      background: "rgba(44,36,22,0.03)",
-      fontFamily: "'Courier New', monospace",
-      fontSize: "0.7rem",
-      color: "#9a8a74",
-      letterSpacing: "0.06em",
-      fontStyle: "italic",
-      textAlign: "center",
-    }}>
-      · · · {text} · · ·
-    </div>
   );
 }

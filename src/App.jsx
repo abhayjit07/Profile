@@ -12,7 +12,7 @@ import HomePage from "./home";
 import ProjectsPage from "./pages/ProjectsPage";
 import AboutPage from "./pages/AboutPage";
 import FunProjects from "./pages/FunProjects";
-import DonutBlog from "./FunProjects/donut";
+import DonutBlog from "./FunProjects/DonutBlog/donut";
 
 
 function App() {
