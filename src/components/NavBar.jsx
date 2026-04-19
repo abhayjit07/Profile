@@ -3,60 +3,60 @@ import { Link, useLocation } from "react-router-dom";
 
 const NAV_LINKS = [
   { label: "Home", path: "/" },
-  { label: "About", path: "/about" },
-  { label: "Projects", path: "/projects" },
-  { label: "Research", path: "/research" },
-  { label: "Contact", path: "/contact" },
+  { label: "Experience", path: "/projects" },
+  { label: "Blogs", path: "/funprojects" },
 ];
 
 function NavBar() {
-  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-
-  useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", fn);
-    return () => window.removeEventListener("scroll", fn);
-  }, []);
-
   return (
-    <nav style={{
-      position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
-      display: "flex", justifyContent: "space-between", alignItems: "center",
-      padding: "16px 48px",
-      background: scrolled ? "rgba(0,0,0,0.85)" : "transparent",
-      backdropFilter: scrolled ? "blur(6px)" : "none",
-      borderBottom: scrolled ? "1px solid rgba(0,255,65,0.1)" : "none",
-      transition: "all 0.4s",
-    }}>
-      <div style={{
-        fontFamily: "'Share Tech Mono', monospace",
-        color: "#00ff41", fontSize: "1.1rem",
-        letterSpacing: "0.2em",
-        textShadow: "0 0 10px rgba(0,255,65,0.6)",
-      }}>
-        &gt; MORPHEUS_
-      </div>
-      <div style={{ display: "flex", gap: "32px" }}>
-        {NAV_LINKS.map((link) => (
-          <Link
-            key={link.label}
-            to={link.path}
-            style={{
-              background: "none", border: "none",
-              color: location.pathname === link.path ? "#00ff41" : "#4a7c59",
-              fontFamily: "'Share Tech Mono', monospace",
-              fontSize: "0.8rem", letterSpacing: "0.15em",
-              textTransform: "uppercase", cursor: "pointer",
-              textShadow: location.pathname === link.path ? "0 0 8px rgba(0,255,65,0.5)" : "none",
-              transition: "color 0.2s", padding: "4px 0",
-              borderBottom: location.pathname === link.path ? "1px solid #00ff41" : "1px solid transparent",
-              textDecoration: "none",
-            }}
-          >
-            {link.label}
-          </Link>
-        ))}
+    <nav
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 100,
+        background: "rgba(240,235,224,0.95)",
+        borderBottom: "2px solid #2c2416",
+        backdropFilter: "blur(4px)",
+      }}
+    >
+      <div style={{ height: "3px", background: "#c49a2c" }} />
+      <div
+        style={{
+          maxWidth: 900,
+          margin: "0 auto",
+          padding: "12px 40px",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        <div style={{ display: "flex", gap: "28px" }}>
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.label}
+              to={link.path}
+              style={{
+                fontFamily: "'Courier New',monospace",
+                fontSize: "0.78rem",
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: location.pathname === link.path ? "#17130c" : "#9a8a74",
+                textDecoration: "none",
+                borderBottom:
+                  location.pathname === link.path
+                    ? "1.5px solid #2c2416"
+                    : "1.5px solid transparent",
+                paddingBottom: "2px",
+                transition: "color 0.2s, border-color 0.2s",
+              }}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
       </div>
     </nav>
   );

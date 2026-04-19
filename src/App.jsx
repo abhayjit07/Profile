@@ -9,10 +9,11 @@ import {
 
 
 import HomePage from "./home";
-import ProjectsPage from "./pages/ProjectsPage";
+import ProjectsPage from "./pages/ExperiencePage";
 import AboutPage from "./pages/AboutPage";
 import FunProjects from "./pages/FunProjects";
 import DonutBlog from "./FunProjects/DonutBlog/donut";
+import ExperiencePage from "./pages/ExperiencePage";
 
 
 function App() {
@@ -22,7 +23,7 @@ function App() {
       <div className="App">
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects" element={<ExperiencePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/funprojects" element={<FunProjects />} />
           <Route path="/FunProjects/donut" element={<DonutBlog />} />

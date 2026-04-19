@@ -1,10 +1,12 @@
 import React, { use } from "react";
 import { useState, useEffect, useRef } from "react";
-import Ornament from "./helpers/ornament";
+import Ornament from "../../components/ornament";
 import SectionDivider from "./helpers/sectoindivider";
 import Section from "./helpers/section";
 import CircleCanvas from "./helpers/circleCanvas";
 import RotationCanvas from "./helpers/rotationCanvas";
+import ThreeDRotationCanvas from "./helpers/3DrotationCanvas";
+import ThreeDDotRotationCanvas from "./helpers/3DdotRotationCanvas";
 
 const GLOBAL_STYLE = `
   *, *::before, *::after { box-sizing: border-box !important; }
@@ -107,7 +109,7 @@ export default function DonutBlog() {
             textAlign: "justify",
           }}>
             Saw this ages ago on Joma Tech but never picked it up for the fear of failing.
-            Finally got motivated by my senior to try it out and here I am breaking my head this afternoon trying to get this to run.
+            Finally got motivated by my senior to hunt this down and here I am breaking my head this afternoon trying to get this to run.
           </p>
 
           <SectionDivider number="1" />
@@ -139,43 +141,30 @@ export default function DonutBlog() {
                 <br/><br/>
                 Similarly, we can define rotation matrices for the Y and Z axes. By applying these rotations to the points of our donut, we can create the illusion of it spinning in 3D space.
                 <RotationCanvas />
-            {/* adding canvas to show rotation matrices here */}
+                {/* adding canvas to show rotation matrices here */}
+
+                And now to give it the 3D feel. 
+                Tada.
+                <ThreeDRotationCanvas />
     
           </Section>
 
           <SectionDivider number="3" />
-          <Section title="Animation and Interactivity">
-
+          <Section title="Projections">
+            While what we wish to achieve exists in 3-D, we are limited by the technology of our time and have to figure out how to project this in 2-D.
+            The formula for this is quite simple:
+            <br/><br/>
+            sx = cx + (x * scale)
+            <br/>
+            sy = cy - (y * scale)
+            <br/><br/>
+            where (sx, sy) are the screen coordinates, (cx, cy) is the center of the screen, and scale is a factor that depends on the distance of the point from the viewer. 
           </Section>
 
-          {/* Conclusion */}
-          <div style={{
-            background: "rgba(232,196,160,0.15)",
-            border: "2px solid #2c2416",
-            padding: "28px 32px",
-            marginTop: "52px",
-            textAlign: "center",
-          }}>
-            <div style={{
-              fontFamily: "'Courier New', monospace",
-              fontSize: "0.58rem",
-              letterSpacing: "0.28em",
-              color: "#7a6a54",
-              textTransform: "uppercase",
-              marginBottom: "12px",
-            }}>
-              Conclusion
-            </div>
-            <p style={{
-              fontStyle: "italic",
-              fontSize: "0.9rem",
-              color: "#4a3c2c",
-              lineHeight: 1.8,
-              margin: 0,
-            }}>
-              Stay tuned for the full breakdown, annotated code, and a live spinning donut demonstration. It will be, in all likelihood, the finest donut you have ever witnessed rendered in ASCII.
-            </p>
-          </div>
+           <SectionDivider number="4" />
+           <Section title="Dots">
+              <ThreeDDotRotationCanvas />
+          </Section>
 
           {/* Bottom ornament */}
           <div style={{ marginTop: "52px" }}>
