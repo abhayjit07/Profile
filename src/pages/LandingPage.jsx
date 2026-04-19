@@ -159,9 +159,8 @@ function Hero() {
             </svg>
             GitHub
           </a>
-
           <a
-            href="https://www.linkedin.com/in/your-username"
+            href="https://www.linkedin.com/in/abhayjit-singh-gulati"
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
