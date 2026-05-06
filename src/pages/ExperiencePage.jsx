@@ -1,360 +1,186 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import NavBar from "../components/NavBar";
-import PageLayout from "../components/PageLayout";
 import PageHeader from "../components/PageHeader";
-import PageFooter from "../components/PageFooter";
- 
-// --- Data and helper components ---
-const PHASE_COLORS = { Academia: "#a8c4b8", Industry: "#c4a8c8" };
+
+/* ───────────────── DARK GLOBAL STYLE ───────────────── */
+const GLOBAL_STYLE = `
+  *, *::before, *::after { box-sizing: border-box !important; }
+
+  html, body, #root {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+    background: #12100c !important;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+`;
+/* ───────────────── THEME ───────────────── */
+const THEME = {
+  bg: "#000000",
+  text: "#f5f5f5",
+  muted: "#8a8a8a",
+  subtle: "#6b6b6b",
+};
+
+/* ───────────────── DATA (NARRATIVE) ───────────────── */
 const EXPERIENCES = [
-   {
-    role: "Software Engineer",
-    company: "PayPal",
-    location: "Chennai, India",
-    period: "Jul 2025 — Present",
-    type: "Industry",
-    color: "#c4a8c8",
-    skills: ["Python", "Airflow", "CI/CD", "Cross-functional Collaboration"],
-    bullets: [
-      "",
-    ],
+  {
+    meta: "Jul 2025 — Present · Chennai",
+    title: "Building internal systems at PayPal",
+    description:
+      "Working on backend workflows and data pipelines using Python and Airflow. Focused on improving reliability and reducing manual overhead across internal systems.",
   },
   {
-    role: "Intern",
-    company: "PayPal",
-    location: "Hyderabad, India",
-    period: "May 2024 — Aug 2024",
-    type: "Industry",
-    color: "#c4a8c8",
-    skills: ["Python", "RAG", ],
-    bullets: [
-      " Developed a chatbot to help employees identify similar issues",
-      " Improved the chatbot’s performance by integrating context-aware capabilities of PayPal’s internal Large Language Model, reducing hallucinations and delivering more accurate solutions.",
-      " Worked as a full-stack developer, building the UI using React and implementing REST-based APIs using Java."
-    ],
+    meta: "May 2024 — Aug 2024 · Hyderabad",
+    title: "Making support smarter with AI",
+    description:
+      "Built an internal chatbot that helps employees identify similar issues using a context-aware LLM. Reduced resolution time by surfacing relevant historical cases instantly.",
   },
   {
-    role: "Intern",
-    company: "InSyncAI",
-    location: "Remote",
-    period: "Jun 2023 — Aug 2023",
-    type: "Industry",
-    color: "#c4a8c8",
-    skills: ["Web Scraping", "Javascript"],
-    bullets: [
-      " Built web crawlers to solve data acquisition challenges.",
-      " Tested the BrightData platform for seamless integration with the company’s data extraction pipeline.",
-      " Extracted data utilizing sitemaps for comprehensive data collection."
-    ],
+    meta: "Jun 2023 — Aug 2023 · Remote",
+    title: "Collecting data at scale",
+    description:
+      "Developed web crawlers and scraping systems for structured data acquisition. Worked on scalable pipelines and platform integrations for high-volume extraction.",
   },
   {
-    role: "Undergraduate",
-    company: "National Institute of Technology Karnataka, Surathkal",
-    location: "Surathkal, India",
-    period: "2021 — 2025",
-    type: "Academia",
-    color: "#a8c4b8",
-    skills: [
-      "Machine Learning",
-      "LaTeX",
-      "MATLAB",
-      "Grant Writing",
-      "Mild Despair",
-    ],
-    bullets: [
-      " Built web crawlers to solve data acquisition challenges for an India-based startup.",
-      " Tested the BrightData platform for seamless integration with the company’s data extraction pipeline.",
-      " Extracted data utilizing sitemaps for comprehensive data collection."
-    ],
+    meta: "2021 — 2025",
+    title: "Learning how to think in systems",
+    description:
+      "At NITK, explored machine learning, research, and system design. Gradually shifted focus toward real-world AI systems in healthcare and intelligent automation.",
   },
 ];
 
-function PhaseLabel({ type }) {
+/* ───────────────── SCROLL REVEAL HOOK ───────────────── */
+function useReveal() {
+  const ref = useRef();
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    if (el) observer.observe(el);
+
+    return () => observer.disconnect();
+  }, []);
+
+  return [ref, visible];
+}
+
+/* ───────────────── EXPERIENCE BLOCK ───────────────── */
+function ExperienceBlock({ exp, index }) {
+  const [ref, visible] = useReveal();
+
   return (
     <div
+      ref={ref}
       style={{
-        fontFamily: "'Courier New', monospace",
-        fontSize: "0.55rem",
-        letterSpacing: "0.22em",
-        textTransform: "uppercase",
-        color: "#f0ebe0",
-        background: "#2c2416",
-        padding: "3px 10px",
-        display: "inline-block",
+        marginBottom: 80,
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0px)" : "translateY(40px)",
+        transition: `all 0.8s cubic-bezier(0.22, 1, 0.36, 1)`,
+        transitionDelay: `${index * 0.12}s`,
       }}
     >
-      {type}
-    </div>
-  );
-}
-
-function ExperienceCard({
-  exp,
-  index,
-  active,
-  onClick,
-  showPhaseLabel,
-  isLast,
-}) {
-  return (
-    <div style={{ display: "flex", gap: 0 }}>
-      {/* Timeline spine */}
+      {/* META */}
       <div
         style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          width: 28,
-          flexShrink: 0,
+          fontSize: "0.7rem",
+          letterSpacing: "0.12em",
+          color: THEME.subtle,
+          marginBottom: 12,
         }}
       >
-        {/* Dot */}
-        <div
-          style={{
-            width: 13,
-            height: 13,
-            borderRadius: "50%",
-            background: active ? "#2c2416" : "#f0ebe0",
-            border: "2px solid #2c2416",
-            flexShrink: 0,
-            boxShadow: active ? `0 0 0 3px ${exp.color}` : "none",
-            transition: "all 0.25s",
-            marginTop: showPhaseLabel ? 28 : 4,
-          }}
-        />
-        {!isLast && (
-          <div
-            style={{
-              flex: 1,
-              width: "1.5px",
-              background: "rgba(44,36,22,0.2)",
-              marginTop: 4,
-            }}
-          />
-        )}
+        {exp.meta}
       </div>
-      {/* Right side */}
-      <div style={{ flex: 1, marginLeft: 18, marginBottom: 28 }}>
-        {/* Phase label above card */}
-        {showPhaseLabel && (
-          <div style={{ marginBottom: 10 }}>
-            <PhaseLabel type={exp.type} />
-          </div>
-        )}
-        {/* Card */}
-        <div
-          onClick={onClick}
-          style={{
-            border: `2px solid ${active ? "#2c2416" : "rgba(44,36,22,0.22)"}`,
-            background: active ? "#faf7f0" : "rgba(250,247,240,0.5)",
-            boxShadow: active ? "4px 4px 0 #2c2416" : "none",
-            cursor: "pointer",
-            transition: "all 0.25s ease",
-            overflow: "hidden",
-          }}
-        >
-          {/* Color bar */}
-          <div
-            style={{
-              height: 6,
-              background: exp.color,
-              borderBottom: "2px solid #2c2416",
-            }}
-          />
-          {/* Header */}
-          <div style={{ padding: "16px 20px 14px" }}>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "flex-start",
-                flexWrap: "wrap",
-                gap: 8,
-                marginBottom: 10,
-              }}
-            >
-              <div>
-                <h3
-                  style={{
-                    fontFamily: "'Georgia',serif",
-                    fontSize: "1rem",
-                    fontWeight: 700,
-                    color: "#2c2416",
-                    margin: 0,
-                    letterSpacing: "0.02em",
-                  }}
-                >
-                  {exp.role}
-                </h3>
-                <div
-                  style={{
-                    fontFamily: "'Georgia',serif",
-                    fontStyle: "italic",
-                    fontSize: "0.82rem",
-                    color: "#7a6a54",
-                    marginTop: 3,
-                  }}
-                >
-                  {exp.company}
-                </div>
-              </div>
-              <div style={{ textAlign: "right", flexShrink: 0 }}>
-                <div
-                  style={{
-                    fontFamily: "'Courier New',monospace",
-                    fontSize: "0.6rem",
-                    color: "#2c2416",
-                    letterSpacing: "0.1em",
-                    fontWeight: 700,
-                  }}
-                >
-                  {exp.period}
-                </div>
-                <div
-                  style={{
-                    fontFamily: "'Courier New',monospace",
-                    fontSize: "0.55rem",
-                    color: "#9a8a74",
-                    letterSpacing: "0.08em",
-                    marginTop: 2,
-                  }}
-                >
-                  {exp.location}
-                </div>
-              </div>
-            </div>
-            {/* Skills */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
-              {exp.skills.map((s) => (
-                <span
-                  key={s}
-                  style={{
-                    fontFamily: "'Courier New',monospace",
-                    fontSize: "0.53rem",
-                    letterSpacing: "0.07em",
-                    color: "#2c2416",
-                    border: "1.5px solid rgba(44,36,22,0.2)",
-                    background: exp.color + "44",
-                    padding: "2px 8px",
-                  }}
-                >
-                  {s}
-                </span>
-              ))}
-            </div>
-          </div>
-          {/* Expandable bullets */}
-          <div
-            style={{
-              maxHeight: active ? 300 : 0,
-              overflow: "hidden",
-              transition: "max-height 0.35s ease",
-            }}
-          >
-            <div
-              style={{
-                borderTop: "1.5px solid rgba(44,36,22,0.15)",
-                padding: "14px 20px 18px",
-              }}
-            >
-              {exp.bullets.map((b, i) => (
-                <div
-                  key={i}
-                  style={{
-                    display: "flex",
-                    gap: 10,
-                    marginBottom: i < exp.bullets.length - 1 ? 10 : 0,
-                  }}
-                >
-                  <span
-                    style={{
-                      color: "#c49a2c",
-                      flexShrink: 0,
-                      fontSize: "0.75rem",
-                      marginTop: 1,
-                    }}
-                  >
-                    §
-                  </span>
-                  <p
-                    style={{
-                      fontFamily: "'Georgia',serif",
-                      fontSize: "0.82rem",
-                      color: "#4a3c2c",
-                      lineHeight: 1.75,
-                      margin: 0,
-                    }}
-                  >
-                    {b}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+
+      {/* TITLE */}
+      <h2
+        style={{
+          fontSize: "1.5rem",
+          fontWeight: 500,
+          margin: "0 0 14px",
+          lineHeight: 1.4,
+          color: THEME.text,
+        }}
+      >
+        {exp.title}
+      </h2>
+
+      {/* DESCRIPTION */}
+      <p
+        style={{
+          fontSize: "1rem",
+          lineHeight: 1.9,
+          color: THEME.muted,
+          margin: 0,
+          maxWidth: 520,
+        }}
+      >
+        {exp.description}
+      </p>
     </div>
   );
 }
 
-
-
+/* ───────────────── PAGE ───────────────── */
 export default function ExperiencePage() {
-  const [activeIndex, setActiveIndex] = useState(null);
   return (
     <>
-      <NavBar />
-      <PageLayout>
+      <style>{GLOBAL_STYLE}</style>
+      <div
+        style={{
+          minHeight: "100vh",
+          background: THEME.bg,
+          color: THEME.text,
+          fontFamily: "Georgia, serif",
+        }}
+      >
+        <NavBar />
         <PageHeader title="Experience" />
-        {/* Phase legend */}
-        <div style={{ display: "flex", gap: 16, marginBottom: 36 }}>
-          {Object.keys(PHASE_COLORS).map((phase) => (
-            <div
-              key={phase}
-              style={{ display: "flex", alignItems: "center", gap: 8 }}
-            >
-              <div
-                style={{
-                  width: 12,
-                  height: 12,
-                  background: PHASE_COLORS[phase],
-                  border: "1.5px solid #2c2416",
-                }}
-              />
-              <span
-                style={{
-                  fontFamily: "'Courier New',monospace",
-                  fontSize: "0.58rem",
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "#7a6a54",
-                }}
-              >
-                {phase}
-              </span>
-            </div>
+
+        <div
+          style={{
+            maxWidth: 640,
+            margin: "0 auto",
+            padding: "40px 20px 120px",
+          }}
+        >
+          {EXPERIENCES.map((exp, i) => (
+            <ExperienceBlock key={i} exp={exp} index={i} />
           ))}
+
+          {/* CTA (very important for this style) */}
+          <div
+            style={{
+              marginTop: 100,
+              opacity: 0.9,
+            }}
+          >
+          </div>
         </div>
-        {/* Timeline */}
-        <div>
-          {EXPERIENCES.map((exp, i) => {
-            const showPhaseLabel =
-              i === 0 || exp.type !== EXPERIENCES[i - 1].type;
-            return (
-              <ExperienceCard
-                key={exp.id}
-                exp={exp}
-                index={i}
-                active={activeIndex === i}
-                onClick={() => setActiveIndex(activeIndex === i ? null : i)}
-                showPhaseLabel={showPhaseLabel}
-                isLast={i === EXPERIENCES.length - 1}
-              />
-            );
-          })}
-        </div>
-        <PageFooter />
-      </PageLayout>
+      </div>
     </>
   );
 }

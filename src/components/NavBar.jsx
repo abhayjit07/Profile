@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 const NAV_LINKS = [
@@ -7,8 +6,16 @@ const NAV_LINKS = [
   { label: "Blogs", path: "/funprojects" },
 ];
 
+const THEME = {
+  bg: "rgba(0, 0, 0, 0.6)",
+  text: "#f5f5f5",
+  muted: "#8a8a8a",
+  border: "#1f1f1f",
+};
+
 function NavBar() {
   const location = useLocation();
+
   return (
     <nav
       style={{
@@ -17,45 +24,61 @@ function NavBar() {
         left: 0,
         right: 0,
         zIndex: 100,
-        background: "rgba(240,235,224,0.95)",
-        borderBottom: "2px solid #2c2416",
-        backdropFilter: "blur(4px)",
+
+        background: THEME.bg,
+        backdropFilter: "blur(10px)",
+
+        borderBottom: `1px solid ${THEME.border}`,
       }}
     >
-      <div style={{ height: "3px", background: "#c49a2c" }} />
       <div
         style={{
-          maxWidth: 900,
+          maxWidth: 1100,
           margin: "0 auto",
-          padding: "12px 40px",
+          padding: "14px 24px",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
         }}
       >
-        <div style={{ display: "flex", gap: "28px" }}>
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              to={link.path}
-              style={{
-                fontFamily: "'Courier New',monospace",
-                fontSize: "0.78rem",
-                letterSpacing: "0.18em",
-                textTransform: "uppercase",
-                color: location.pathname === link.path ? "#17130c" : "#9a8a74",
-                textDecoration: "none",
-                borderBottom:
-                  location.pathname === link.path
-                    ? "1.5px solid #2c2416"
-                    : "1.5px solid transparent",
-                paddingBottom: "2px",
-                transition: "color 0.2s, border-color 0.2s",
-              }}
-            >
-              {link.label}
-            </Link>
-          ))}
+        <div style={{ display: "flex", gap: "32px" }}>
+          {NAV_LINKS.map((link) => {
+            const active = location.pathname === link.path;
+
+            return (
+              <Link
+                key={link.label}
+                to={link.path}
+                style={{
+                  position: "relative",
+                  fontFamily: "'Courier New', monospace",
+                  fontSize: "0.75rem",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+
+                  color: active ? THEME.text : THEME.muted,
+                  textDecoration: "none",
+
+                  transition: "color 0.25s ease",
+                }}
+              >
+                {link.label}
+
+                {/* Underline animation */}
+                <span
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    bottom: -6,
+                    height: "1px",
+                    width: active ? "100%" : "0%",
+                    background: THEME.text,
+                    transition: "width 0.3s ease",
+                  }}
+                />
+              </Link>
+            );
+          })}
         </div>
       </div>
     </nav>

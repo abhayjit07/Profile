@@ -1,239 +1,253 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import NavBar from "../components/NavBar";
-import PageLayout from "../components/PageLayout";
 import PageHeader from "../components/PageHeader";
-import PageFooter from "../components/PageFooter";
 
-const CLASSIFIED_PROJECTS = [
+/* ───────────────── DARK GLOBAL STYLE ───────────────── */
+const GLOBAL_STYLE = `
+  *, *::before, *::after { box-sizing: border-box !important; }
+
+  html, body, #root {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+    background: #12100c !important;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+`;
+
+/* ───────────────── THEME ───────────────── */
+const THEME = {
+  bg: "#000000",
+  text: "#f5f5f5",
+  muted: "#a1a1a1",
+};
+
+/* ───────────────── DATA ───────────────── */
+const PROJECTS = [
   {
-    id: "CLF-Α01",
-    clearance: "EYES ONLY",
-    title: "Blog",
-    subtitle: "[REDACTED]",
-    desc: "You have travelled far neo, mayve this is the oracle you were looking for",
-    stack: ["Python", "GPT-4", "Ghidra", "LLVM"],
-    year: "2026",
-    status: "ARCHIVED",
-    color: "#e8c4a0",
+    title: "Project Donut",
+    desc: "This donut finally spins.",
+    link: "/FunProjects/donut",
+    gradient: "linear-gradient(135deg, #0f2027, #101c1f, #2c5364)",
   },
   {
-    id: "CLF-Α02",
-    clearance: "CLASSIFIED",
-    title: "Project Donut",
-    subtitle: "This donut finally spins after making my head spin for ages",
-    desc: "Who said donuts were sweet? Making this donut took me for ever. ",
-    stack: ["Maths", "Patience", "Coffee", "JavaScript"],
-    year: "2026",
-    status: "SUSPENDED",
-    color: "#a8c4b8",
+    title: "Blog",
+    desc: "Coming Soon",
+    link: null,
+    gradient: "linear-gradient(135deg, #000000, #0a0a0a)",
   },
 ];
 
+/* ───────────────── SCROLL REVEAL ───────────────── */
+function useReveal() {
+  const ref = React.useRef();
+  const [visible, setVisible] = React.useState(false);
 
-function ProjectCard({ project, index }) {
+  React.useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+  }, []);
+
+  return [ref, visible];
+}
+
+/* ───────────────── TILE ───────────────── */
+function ProjectTile({ project, index }) {
   const [hovered, setHovered] = React.useState(false);
-  const isDonut = project.title === "Project Donut";
-  const cardContent = (
+  const [ref, visible] = useReveal();
+
+  const content = (
     <div
+      ref={ref}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        background: "#f5f0e8",
-        border: "3px solid #2c2416",
         position: "relative",
-        transition: "transform 0.2s ease, box-shadow 0.2s ease",
-        transform: hovered ? "translateY(-4px)" : "translateY(0)",
-        boxShadow: hovered ? "8px 8px 0px #2c2416" : "4px 4px 0px #2c2416",
-        display: "flex",
-        flexDirection: "column",
+        height: "320px",
         overflow: "hidden",
-        height: "420px",
-        cursor: isDonut ? "pointer" : undefined,
-        textDecoration: "none",
+        borderRadius: "6px",
+        background: project.gradient,
+
+        border: "1px solid rgba(255,255,255,0.08)",
+
+        boxShadow: hovered
+          ? "0 20px 60px rgba(0,0,0,0.7)"
+          : "0 10px 30px rgba(0,0,0,0.5)",
+
+        transform: hovered
+          ? "translateY(-6px) scale(1.01)"
+          : visible
+          ? "translateY(0)"
+          : "translateY(40px)",
+
+        opacity: visible ? 1 : 0,
+
+        transition: `all 0.8s cubic-bezier(0.22, 1, 0.36, 1)`,
+        transitionDelay: `${index * 0.1}s`,
+        cursor: project.link ? "pointer" : "default",
       }}
     >
-      {/* Colored top bar */}
+      {/* Glow */}
       <div
         style={{
-          background: project.color,
-          height: "8px",
-          borderBottom: "2px solid #2c2416",
+          position: "absolute",
+          inset: 0,
+          background:
+            "radial-gradient(circle at 20% 80%, rgba(255,255,255,0.06), transparent 60%)",
+          opacity: hovered ? 1 : 0.5,
+          transition: "opacity 0.4s ease",
         }}
       />
 
-      {/* Card body */}
+      {/* Overlay */}
       <div
         style={{
-          padding: "24px 22px 20px",
-          flexGrow: 1,
-          display: "flex",
-          flexDirection: "column",
-          gap: "12px",
+          position: "absolute",
+          inset: 0,
+          background:
+            "linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.1))",
+        }}
+      />
+
+      {/* Text */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 24,
+          left: 24,
+          right: 24,
+          transform: hovered ? "translateY(-6px)" : "translateY(0)",
+          transition: "all 0.4s ease",
         }}
       >
-        {/* ID + Year row */}
-        <div
+        <h3
           style={{
-            display: "flex",
-            justifyContent: "space-between",
-            fontFamily: "'Courier New', monospace",
-            fontSize: "0.62rem",
-            color: "#7a6a54",
-            letterSpacing: "0.12em",
+            margin: 0,
+            fontSize: "1.2rem",
+            fontWeight: 500,
+            color: "#ffffff",
           }}
         >
-          <span>{project.id}</span>
-          <span>{project.year}</span>
-        </div>
+          {project.title}
+        </h3>
 
-        {/* Title block — symmetrically centered */}
-        <div
-          style={{
-            textAlign: "center",
-            borderTop: "1.5px solid #2c2416",
-            borderBottom: "1.5px solid #2c2416",
-            padding: "14px 0",
-          }}
-        >
-          <div
-            style={{
-              fontFamily: "'Georgia', 'Times New Roman', serif",
-              fontSize: "0.62rem",
-              color: "#7a6a54",
-              letterSpacing: "0.22em",
-              textTransform: "uppercase",
-              marginBottom: "6px",
-            }}
-          >
-            {project.subtitle}
-          </div>
-          <h3
-            style={{
-              fontFamily: "'Georgia', 'Times New Roman', serif",
-              fontSize: "1.05rem",
-              fontWeight: 700,
-              color: "#2c2416",
-              letterSpacing: "0.06em",
-              margin: 0,
-              lineHeight: 1.3,
-            }}
-          >
-            {project.title}
-          </h3>
-        </div>
-        {/* Description */}
         <p
           style={{
-            fontFamily: "'Georgia', 'Times New Roman', serif",
-            fontSize: "0.75rem",
-            color: "#4a3c2c",
-            lineHeight: 1.85,
-            textAlign: "center",
-            flexGrow: 1,
-            margin: 0,
+            marginTop: 6,
+            fontSize: "0.85rem",
+            color: "#cfcfcf",
+            lineHeight: 1.6,
+            maxWidth: 260,
           }}
         >
           {project.desc}
         </p>
-        {/* Decorative divider */}
-        <div
-          style={{
-            textAlign: "center",
-            color: "#b0a090",
-            fontSize: "0.7rem",
-            letterSpacing: "0.3em",
-          }}
-        >
-          · · · · ·
-        </div>
-        {/* Stack tags */}
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "6px",
-            justifyContent: "center",
-          }}
-        >
-          {project.stack.map((t) => (
-            <span
-              key={t}
-              style={{
-                fontFamily: "'Courier New', monospace",
-                fontSize: "0.58rem",
-                color: "#2c2416",
-                border: "1.5px solid #2c2416",
-                background: project.color + "55",
-                padding: "2px 9px",
-                letterSpacing: "0.08em",
-              }}
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Footer */}
-      <div
-        style={{
-          background: "#ece7db",
-          borderTop: "2px solid #2c2416",
-          padding: "8px 16px",
-          textAlign: "center",
-          fontFamily: "'Courier New', monospace",
-          fontSize: "0.55rem",
-          color: hovered ? "#2c2416" : "#9a8a74",
-          letterSpacing: "0.18em",
-          textTransform: "uppercase",
-          transition: "color 0.2s",
-        }}
-      >
-        Access Restricted →
       </div>
     </div>
   );
-  return isDonut ? (
-    <Link
-      to="/FunProjects/donut"
-      style={{
-        textDecoration: "none",
-        color: "inherit",
-        display: "block",
-        height: "100%",
-      }}
-    >
-      {cardContent}
+
+  return project.link ? (
+    <Link to={project.link} style={{ textDecoration: "none" }}>
+      {content}
     </Link>
   ) : (
-    cardContent
+    content
   );
 }
 
+/* ───────────────── PAGE ───────────────── */
 export default function FunProjects() {
   return (
     <>
+    
+    <style>{GLOBAL_STYLE}</style>
+   
+
+    <div
+      style={{
+        background: THEME.bg,
+        minHeight: "100vh",
+        color: THEME.text,
+        fontFamily: "Georgia, serif",
+      }}
+    >
       <NavBar />
-      <PageLayout>
-        <PageHeader title="Fun & Classified Projects" />
-        {/* Cards grid */}
+
+      {/* Remove divider from PageHeader via override */}
+      <div
+        style={{
+          borderBottom: "none",
+        }}
+      >
+        <PageHeader title="Selected Work" />
+      </div>
+
+      <div
+        style={{
+          maxWidth: 1100,
+          margin: "0 auto",
+          padding: "40px 20px 100px",
+        }}
+      >
+        {/* GRID */}
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(2, 1fr)",
-            gap: "28px",
-            marginBottom: "60px",
+            gridTemplateColumns: "repeat(3, 1fr)",
+            gap: "18px",
+            marginBottom: "80px",
           }}
         >
-          {CLASSIFIED_PROJECTS.map((p, i) => (
-            <div key={p.id}>
-              <ProjectCard project={p} index={i} />
+          {PROJECTS.map((p, i) => (
+            <div
+              key={i}
+              style={{
+                gridColumn: i === 0 ? "span 2" : "span 1",
+                gridRow: i === 0 ? "span 2" : "span 1",
+              }}
+            >
+              <ProjectTile project={p} index={i} />
             </div>
           ))}
         </div>
-        <PageFooter />
-      </PageLayout>
-    </>
+
+        {/* Footer note */}
+        <div style={{ maxWidth: 520 }}>
+          <p
+            style={{
+              fontSize: "1rem",
+              lineHeight: 1.8,
+              color: THEME.muted,
+            }}
+          >
+            A collection of experiments, ideas, and things I built while
+            trying to understand systems better.
+          </p>
+        </div>
+      </div>
+    </div>
+     </>
   );
 }
