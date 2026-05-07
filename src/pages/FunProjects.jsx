@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import NavBar from "../components/NavBar";
 import PageHeader from "../components/PageHeader";
 
+import donutGif from "../assets/donut.gif";
+
 /* ───────────────── GLOBAL STYLE ───────────────── */
 
 const GLOBAL_STYLE = `
@@ -65,7 +67,7 @@ const PROJECTS = [
 
     link: "/FunProjects/donut",
 
-    image: "/src/assets/donut.gif",
+    image: donutGif,
   },
 
   {
