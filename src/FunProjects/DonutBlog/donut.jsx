@@ -1,7 +1,5 @@
 import React from "react";
 
-import Ornament from "../../components/ornament";
-
 import SectionDivider from "./helpers/sectoindivider";
 import Section from "./helpers/section";
 
@@ -136,9 +134,7 @@ export default function DonutBlog() {
 
               marginBottom: "24px",
             }}
-          >
-            Experimental Systems — Technical Dispatch
-          </div>
+          ></div>
 
           {/* title block */}
           <div
@@ -148,8 +144,6 @@ export default function DonutBlog() {
               marginBottom: "12px",
             }}
           >
-            <Ornament />
-
             <h1
               style={{
                 fontSize: "clamp(2.6rem, 7vw, 4rem)",
@@ -186,9 +180,7 @@ export default function DonutBlog() {
               "A meditation on trigonometry and patience"
             </p>
 
-            <div style={{ marginTop: "18px" }}>
-              <Ornament />
-            </div>
+            <div style={{ marginTop: "18px" }}></div>
           </div>
 
           {/* intro */}
@@ -477,9 +469,7 @@ export default function DonutBlog() {
 
               borderTop: `1px solid ${THEME.border}`,
             }}
-          >
-        
-          </div>
+          ></div>
         </div>
       </div>
     </>
