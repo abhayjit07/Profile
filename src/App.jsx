@@ -1,4 +1,3 @@
-import React, { useEffect } from "react";
 import "./App.css";
 import {
   BrowserRouter as Router,
@@ -8,7 +7,7 @@ import {
 
 
 
-import HomePage from "./home";
+import LandingPage from "./pages/LandingPage";
 import FunProjects from "./pages/FunProjects";
 import DonutBlog from "./FunProjects/DonutBlog/donut";
 import ExperiencePage from "./pages/ExperiencePage";
@@ -22,7 +21,7 @@ function App() {
     <Router>
       <div className="App">
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<LandingPage />} />
           <Route path="/projects" element={<ExperiencePage />} />
           <Route path="/funprojects" element={<FunProjects />} />
           <Route path="/education" element={<EducationPage />} />

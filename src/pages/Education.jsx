@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import NavBar from "../components/NavBar";
+import umichLogo from "../assets/umich.png";
+import nitkLogo from "../assets/nitk.png";
 
 /* ───────────────── GLOBAL STYLE ───────────────── */
 const GLOBAL_STYLE = `
@@ -49,6 +51,7 @@ const EDUCATION = [
   {
     meta: "August 2026 — May 2028",
     university: "University of Michigan, Ann Arbor",
+    logo: umichLogo,
     title: "Master of Science in Computer Science",
     description:
       "",
@@ -56,6 +59,8 @@ const EDUCATION = [
   {
     meta: "December 2021 — May 2025",
     university: "National Institute of Technology Karnataka, Surathkal",
+    logo: nitkLogo,
+    logoStyle: { background: "#ffffff", padding: "0.08em" },
     title: "Bachelor of Technology in Information Technology",
     description:"",
   },
@@ -128,26 +133,44 @@ function EducationBlock({ exp, index }) {
         {exp.meta}
       </div>
 
-      {/* COMPANY */}
+      {/* UNIVERSITY */}
       <div
         style={{
           fontFamily:
             "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
 
-          fontSize: "clamp(2.2rem, 6vw, 3.2rem)",
+          fontSize: "clamp(1.0rem, 4vw, 2.5rem)",
 
           fontWeight: 600,
 
           letterSpacing: "-0.05em",
 
-          lineHeight: 1,
+          lineHeight: 1.15,
 
           color: THEME.text,
 
           marginBottom: 14,
+
+          display: "flex",
+          alignItems: "center",
+          gap: "0.35em",
         }}
       >
-        {exp.university}
+        {exp.logo && (
+          <img
+            src={exp.logo}
+            alt={`${exp.university} logo`}
+            style={{
+              width: "1.1em",
+              height: "1.1em",
+              objectFit: "contain",
+              borderRadius: "0.14em",
+              flexShrink: 0,
+              ...exp.logoStyle,
+            }}
+          />
+        )}
+        <span>{exp.university}</span>
       </div>
 
       {/* TITLE */}

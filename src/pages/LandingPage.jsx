@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import NavBar from "../components/NavBar";
-import Ornament from "../components/ornament";
 
 /* ───────────────── GLOBAL STYLE ───────────────── */
 const GLOBAL_STYLE = `

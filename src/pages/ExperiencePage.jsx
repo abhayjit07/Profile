@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import NavBar from "../components/NavBar";
+import paypalLogo from "../assets/paypal.png";
 
 /* ───────────────── GLOBAL STYLE ───────────────── */
 const GLOBAL_STYLE = `
@@ -49,6 +50,7 @@ const EXPERIENCES = [
   {
     meta: "Jul 2025 — Aug 2026 · Chennai, Tamil Nadu",
     company: "PayPal",
+    logo: paypalLogo,
     title: "Software Engineer",
     bullets: [
       "Architected core infrastructure for PayPal’s central AI agent harness Pal, delivering a self-service deployment pipeline that reduced agent provisioning time by 80%.",
@@ -61,6 +63,7 @@ const EXPERIENCES = [
   {
     meta: "May 2024 — Aug 2024 · Hyderabad, Telangana",
     company: "PayPal",
+    logo: paypalLogo,
     title: "Software Engineer Intern",
     bullets: [
       "Led the full-stack development of an internal diagnostic chatbot leveraging Java and React, directly driving a 30% reduction in Mean Time To Resolution (MTTR) for PayPal live-issues.",
@@ -68,14 +71,6 @@ const EXPERIENCES = [
     ],
     techStack: "Python, Java, LangChain, PayPal internal tools",
   },
-
-  // {
-  //   meta: "Jun 2023 — Aug 2023 · Remote",
-  //   company: "InSyncAI",
-  //   title: "Collecting data at scale",
-  //   description:
-  //     "Developed web crawlers and scraping systems for structured data acquisition. Worked on scalable pipelines and platform integrations for high-volume extraction.",
-  // },
 ];
 
 /* ───────────────── SCROLL REVEAL HOOK ───────────────── */
@@ -161,9 +156,25 @@ function ExperienceBlock({ exp, index }) {
           color: THEME.text,
 
           marginBottom: 14,
+
+          display: "flex",
+          alignItems: "center",
+          gap: "0.35em",
         }}
       >
-        {exp.company}
+        {exp.logo && (
+          <img
+            src={exp.logo}
+            alt={`${exp.company} logo`}
+            style={{
+              width: "0.85em",
+              height: "0.85em",
+              objectFit: "contain",
+              flexShrink: 0,
+            }}
+          />
+        )}
+        <span>{exp.company}</span>
       </div>
 
       {/* TITLE */}
