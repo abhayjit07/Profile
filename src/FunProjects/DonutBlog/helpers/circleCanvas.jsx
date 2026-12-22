@@ -29,7 +29,7 @@ export default function CircleCanvas() {
 
     // Axis labels
     ctx.fillStyle = "#7a6a54";
-    ctx.font = "italic 14px Georgia, serif";
+    ctx.font = "italic 14px 'Inter', sans-serif";
     ctx.fillText("x", W - 24, cy - 10);
     ctx.fillText("y", cx + 10, 28);
     ctx.fillText("O", cx + 6, cy + 18);
@@ -41,7 +41,7 @@ export default function CircleCanvas() {
     ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + r, cy); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = "#c49a2c";
-    ctx.font = "italic 13px Georgia, serif";
+    ctx.font = "italic 13px 'Inter', sans-serif";
     ctx.fillText("r", cx + r / 2 - 4, cy - 8);
 
     // Circle: x = r*cos(t), y = r*sin(t)
@@ -71,7 +71,7 @@ export default function CircleCanvas() {
       const labels = { 0: "(r,0)", 90: "(0,r)", 180: "(-r,0)", 270: "(0,-r)" };
       const offsets = { 0: [8, 4], 90: [6, -10], 180: [-46, 4], 270: [6, 16] };
       ctx.fillStyle = "#4a3c2c";
-      ctx.font = "11px 'Courier New', monospace";
+      ctx.font = "11px 'JetBrains Mono', monospace";
       ctx.fillText(labels[deg], x + offsets[deg][0], y + offsets[deg][1]);
     });
 

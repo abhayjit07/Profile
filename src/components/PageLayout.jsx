@@ -12,7 +12,7 @@ export default function PageLayout({ children, title }) {
         boxSizing: "border-box",
         margin: 0,
         padding: 0,
-        fontFamily: "'Georgia', serif",
+        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
         overflowX: "hidden",
         backgroundImage: `
         repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(44,36,22,0.06) 39px, rgba(44,36,22,0.06) 40px),

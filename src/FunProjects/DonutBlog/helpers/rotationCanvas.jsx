@@ -31,7 +31,7 @@ export default function RotationCanvas() {
       ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(W - 20, cy); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(cx, 20); ctx.lineTo(cx, H - 20); ctx.stroke();
       ctx.fillStyle = "#7a6a54";
-      ctx.font = "italic 13px Georgia, serif";
+      ctx.font = "italic 13px 'Inter', sans-serif";
       ctx.textAlign = "left";
       ctx.fillText("x", W - 22, cy - 8);
       ctx.fillText("y", cx + 8, 26);
@@ -93,7 +93,7 @@ export default function RotationCanvas() {
       ctx.arc(cx, cy, 28, 0, -phi, phi > 0);
       ctx.stroke();
       ctx.fillStyle = "#c49a2c";
-      ctx.font = "italic 13px Georgia, serif";
+      ctx.font = "italic 13px 'Inter', sans-serif";
       ctx.fillText("\u03c6 = " + Math.round((phi * 180) / Math.PI) % 360 + "\u00b0", cx + 34, cy - 8);
 
       phi += 0.012;
@@ -106,7 +106,7 @@ export default function RotationCanvas() {
   }, []);
 
   return (
-    <div style={{ fontFamily: "'Georgia', serif", color: "#2c2416" }}>
+    <div style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif", color: "#2c2416" }}>
       <div style={{
         border: "2px solid #2c2416",
         background: "#faf7f0",

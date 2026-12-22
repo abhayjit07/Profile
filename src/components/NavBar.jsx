@@ -3,7 +3,9 @@ import { Link, useLocation } from "react-router-dom";
 const NAV_LINKS = [
   { label: "Home", path: "/" },
   { label: "Experience", path: "/projects" },
-  { label: "Blogs", path: "/funprojects" },
+  { label: "Projects", path: "/funprojects" },
+  { label: "Education", path: "/education" },
+  { label: "Contact", path: "/contact" },
 ];
 
 const THEME = {
@@ -33,15 +35,15 @@ function NavBar() {
     >
       <div
         style={{
-          maxWidth: 1100,
+          maxWidth: 1200,
           margin: "0 auto",
-          padding: "14px 24px",
+          padding: "20px 32px",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
         }}
       >
-        <div style={{ display: "flex", gap: "32px" }}>
+        <div style={{ display: "flex", gap: "40px" }}>
           {NAV_LINKS.map((link) => {
             const active = location.pathname === link.path;
 
@@ -51,8 +53,8 @@ function NavBar() {
                 to={link.path}
                 style={{
                   position: "relative",
-                  fontFamily: "'Courier New', monospace",
-                  fontSize: "0.75rem",
+                  fontFamily: "'JetBrains Mono', monospace",
+                  fontSize: "0.7rem",
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",
 
@@ -69,7 +71,7 @@ function NavBar() {
                   style={{
                     position: "absolute",
                     left: 0,
-                    bottom: -6,
+                    bottom: -8,
                     height: "1px",
                     width: active ? "100%" : "0%",
                     background: THEME.text,

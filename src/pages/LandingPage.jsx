@@ -69,7 +69,7 @@ function Hero() {
           style={{
             display: "inline-block",
             padding: "4px 18px",
-            fontFamily: "'Courier New',monospace",
+            fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
             fontSize: "0.95rem",
             letterSpacing: "0.3em",
             color: THEME.subtle,
@@ -81,12 +81,11 @@ function Hero() {
           THE ROYAL ARCHIVE OF EXPERIMENTAL ENDEAVOURS
         </div>
 
-        <Ornament />
 
         {/* Name */}
         <h1
           style={{
-            fontFamily: "'Georgia','Times New Roman',serif",
+            fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
             fontSize: "clamp(2.4rem, 6vw, 3.6rem)",
             fontWeight: 600,
             color: THEME.text,
@@ -102,7 +101,7 @@ function Hero() {
         {/* Tagline */}
         <div
           style={{
-            fontFamily: "'Courier New',monospace",
+            fontFamily: "'JetBrains Mono', monospace",
             fontSize: "0.8rem",
             letterSpacing: "0.12em",
             color: THEME.muted,
@@ -116,12 +115,11 @@ function Hero() {
           </span>
         </div>
 
-        <Ornament />
 
         {/* Subline */}
         <p
           style={{
-            fontFamily: "'Georgia',serif",
+            fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
             fontStyle: "italic",
             fontSize: "0.9rem",
             color: THEME.subtle,
@@ -130,7 +128,7 @@ function Hero() {
             animation: "fadeUp 0.6s ease 0.45s both",
           }}
         >
-          "Building with intent. Debugging with hope."
+    
         </p>
 
         {/* CTA */}
@@ -153,7 +151,7 @@ function Hero() {
               padding: "10px 16px",
               textDecoration: "none",
               color: THEME.text,
-              fontFamily: "'Courier New',monospace",
+              fontFamily: "'JetBrains Mono', monospace",
               fontSize: "0.72rem",
               letterSpacing: "0.08em",
               textTransform: "uppercase",
@@ -179,7 +177,7 @@ function Hero() {
               padding: "10px 16px",
               textDecoration: "none",
               color: THEME.text,
-              fontFamily: "'Courier New',monospace",
+              fontFamily: "'JetBrains Mono', monospace",
               fontSize: "0.72rem",
               letterSpacing: "0.08em",
               textTransform: "uppercase",
@@ -212,7 +210,7 @@ export default function LandingPage() {
           minHeight: "100vh",
           background: THEME.bg,
           color: THEME.text,
-          fontFamily: "'Georgia','Times New Roman',serif",
+          fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
         }}
       >
         {/* Top subtle line (optional, now minimal) */}

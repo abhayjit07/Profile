@@ -2,7 +2,7 @@ export default function Section({ title, children }) {
   return (
     <div style={{ marginBottom: "12px" }}>
       <h2 style={{
-        fontFamily: "'Georgia', serif",
+        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
         fontSize: "1.25rem",
         fontWeight: 700,
         color: "#2c2416",

@@ -4,7 +4,7 @@ export default function PageHeader({ title }) {
       style={{
         borderBottom: "1.5px solid #2c2416",
         marginBottom: "40px",
-        padding: "52px 20px 44px",
+        padding: "96px 20px 44px",
       }}
     >
       {/* CONTAINER (this is the key fix) */}
@@ -21,15 +21,13 @@ export default function PageHeader({ title }) {
             marginBottom: "16px",
           }}
         >
-          <div style={{ height: "1px", background: "#2c2416", width: "50px" }} />
-          <div style={{ fontSize: "1rem", color: "#c1ecec" }}>✦</div>
-          <div style={{ height: "1px", background: "#2c2416", width: "50px" }} />
+
         </div>
 
         {/* Title */}
         <h1
           style={{
-            fontFamily: "'Georgia', serif",
+            fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
             fontSize: "2.4rem",   // slightly reduced (looks tighter)
             fontWeight: 700,
             color: "#f5f8f7",
@@ -41,32 +39,7 @@ export default function PageHeader({ title }) {
           {title}
         </h1>
 
-        {/* Subtitle */}
-        <div
-          style={{
-            fontFamily: "'Georgia', serif",
-            fontStyle: "italic",
-            fontSize: "0.82rem",
-            color: "#d9e8ea",
-          }}
-        >
-          "Each one more peculiar than the last."
-        </div>
-
-        {/* Bottom ornament */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "16px",
-            marginTop: "16px",
-          }}
-        >
-          <div style={{ height: "1px", background: "#2c2416", width: "50px" }} />
-          <div style={{ fontSize: "1rem", color: "#c1ecec" }}>✦</div>
-          <div style={{ height: "1px", background: "#2c2416", width: "50px" }} />
-        </div>
+ 
       </div>
     </header>
   );

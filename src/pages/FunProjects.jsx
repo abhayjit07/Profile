@@ -2,7 +2,6 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 import NavBar from "../components/NavBar";
-import PageHeader from "../components/PageHeader";
 
 import donutGif from "../assets/donut.gif";
 
@@ -220,7 +219,7 @@ function ProjectTile({ project, index }) {
 
             marginBottom: 12,
 
-            fontFamily: "'Courier New', monospace",
+            fontFamily: "'JetBrains Mono', monospace",
           }}
         >
           Experimental Project
@@ -296,12 +295,10 @@ export default function FunProjects() {
 
           color: THEME.text,
 
-          fontFamily: "Georgia, serif",
+          fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
         }}
       >
         <NavBar />
-
-        <PageHeader title="Selected Work" />
 
         <div
           style={{
@@ -309,7 +306,7 @@ export default function FunProjects() {
 
             margin: "0 auto",
 
-            padding: "28px 20px 120px",
+            padding: "120px 20px 120px",
           }}
         >
           {/* GRID */}

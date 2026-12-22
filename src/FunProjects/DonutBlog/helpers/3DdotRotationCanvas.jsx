@@ -77,7 +77,7 @@ export default function ThreeDDotRotationCanvas() {
   }, []);
 
   return (
-    <div style={{ fontFamily: "'Georgia', serif", color: "#2c2416" }}>
+    <div style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif", color: "#2c2416" }}>
       <div style={{
         border: "2px solid #2c2416",
         background: "#faf7f0",

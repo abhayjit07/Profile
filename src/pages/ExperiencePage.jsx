@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import NavBar from "../components/NavBar";
-import PageHeader from "../components/PageHeader";
 
 /* ───────────────── GLOBAL STYLE ───────────────── */
 const GLOBAL_STYLE = `
@@ -48,36 +47,35 @@ const THEME = {
 /* ───────────────── EXPERIENCE DATA ───────────────── */
 const EXPERIENCES = [
   {
-    meta: "Jul 2025 — Present · Chennai",
+    meta: "Jul 2025 — Aug 2026 · Chennai, Tamil Nadu",
     company: "PayPal",
-    title: "Building internal systems",
-    description:
-      "Working on building enterprise-level agent harness 'Pal', allowing teams to bring their own tools and enhance agent capabilities in a self-serve manner. Also worked on backend workflows and data pipelines using Python and Airflow.",
+    title: "Software Engineer",
+    bullets: [
+      "Architected core infrastructure for PayPal’s central AI agent harness Pal, delivering a self-service deployment pipeline that reduced agent provisioning time by 80%.",
+      "Enabled 50+ cross-functional teams to independently develop and deploy agents and workflows through Pal.",
+      "Built an agent-driven documentation system for PayPal’s BigQuery datasets, reducing dataset onboarding time by over 99.3%, from 24+ hours to 10 minutes.",
+    ],
+    techStack: "Python, Java, Slack SDK, Google Vertex AI, PayPal internal tools",
   },
 
   {
-    meta: "May 2024 — Aug 2024 · Hyderabad",
+    meta: "May 2024 — Aug 2024 · Hyderabad, Telangana",
     company: "PayPal",
-    title: "Making support smarter with AI",
-    description:
-      "Built an internal chatbot that helps employees identify similar issues using a context-aware LLM. Reduced resolution time by surfacing relevant historical incidents instantly.",
+    title: "Software Engineer Intern",
+    bullets: [
+      "Led the full-stack development of an internal diagnostic chatbot leveraging Java and React, directly driving a 30% reduction in Mean Time To Resolution (MTTR) for PayPal live-issues.",
+      "Increased conversational accuracy and contextual relevance by 45% by engineering a Retrieval-Augmented Generation (RAG) architecture, successfully bridging real-time enterprise data with LLM inference.",
+    ],
+    techStack: "Python, Java, LangChain, PayPal internal tools",
   },
 
-  {
-    meta: "Jun 2023 — Aug 2023 · Remote",
-    company: "InSyncAI",
-    title: "Collecting data at scale",
-    description:
-      "Developed web crawlers and scraping systems for structured data acquisition. Worked on scalable pipelines and platform integrations for high-volume extraction.",
-  },
-
-  {
-    meta: "2021 — 2025",
-    company: "NITK Surathkal",
-    title: "Learning how to think in systems",
-    description:
-      "Explored machine learning, research, and system design while gradually shifting focus toward real-world AI systems in healthcare and intelligent automation.",
-  },
+  // {
+  //   meta: "Jun 2023 — Aug 2023 · Remote",
+  //   company: "InSyncAI",
+  //   title: "Collecting data at scale",
+  //   description:
+  //     "Developed web crawlers and scraping systems for structured data acquisition. Worked on scalable pipelines and platform integrations for high-volume extraction.",
+  // },
 ];
 
 /* ───────────────── SCROLL REVEAL HOOK ───────────────── */
@@ -140,7 +138,7 @@ function ExperienceBlock({ exp, index }) {
 
           marginBottom: 18,
 
-          fontFamily: "'Courier New', monospace",
+          fontFamily: "'JetBrains Mono', monospace",
         }}
       >
         {exp.meta}
@@ -187,24 +185,61 @@ function ExperienceBlock({ exp, index }) {
         {exp.title}
       </h2>
 
-      {/* DESCRIPTION */}
-      <p
-        style={{
-          margin: 0,
+      {/* DESCRIPTION / BULLETS */}
+      {exp.bullets ? (
+        <ul
+          style={{
+            margin: 0,
+            paddingLeft: 18,
+            maxWidth: 640,
+            fontSize: "1rem",
+            lineHeight: 1.85,
+            color: THEME.muted,
+            fontWeight: 400,
+          }}
+        >
+          {exp.bullets.map((item, i) => (
+            <li key={i} style={{ marginBottom: 12 }}>
+              {item}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p
+          style={{
+            margin: 0,
 
-          maxWidth: 580,
+            maxWidth: 580,
 
-          fontSize: "1rem",
+            fontSize: "1rem",
 
-          lineHeight: 1.95,
+            lineHeight: 1.95,
 
-          color: THEME.muted,
+            color: THEME.muted,
 
-          fontWeight: 400,
-        }}
-      >
-        {exp.description}
-      </p>
+            fontWeight: 400,
+          }}
+        >
+          {exp.description}
+        </p>
+      )}
+
+      {/* TECH STACK */}
+      {exp.techStack && (
+        <div
+          style={{
+            marginTop: 18,
+            maxWidth: 640,
+            fontFamily: "'JetBrains Mono', monospace",
+            fontSize: "0.75rem",
+            letterSpacing: "0.08em",
+            lineHeight: 1.7,
+            color: THEME.subtle,
+          }}
+        >
+          TECH STACK: {exp.techStack}
+        </div>
+      )}
     </div>
   );
 }
@@ -225,12 +260,10 @@ export default function ExperiencePage() {
 
           color: THEME.text,
 
-          fontFamily: "'Georgia', serif",
+          fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
         }}
       >
         <NavBar />
-
-        <PageHeader title="Experience" />
 
         {/* CONTENT */}
         <div
@@ -241,7 +274,7 @@ export default function ExperiencePage() {
 
             margin: "0 auto",
 
-            padding: "60px 24px 140px",
+            padding: "120px 24px 140px",
           }}
         >
           {EXPERIENCES.map((exp, i) => (
@@ -271,8 +304,7 @@ export default function ExperiencePage() {
                 color: THEME.muted,
               }}
             >
-              Interested in building intelligent systems, thoughtful products,
-              and things that are actually useful.
+
             </p>
           </div>
         </div>

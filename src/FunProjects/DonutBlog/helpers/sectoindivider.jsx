@@ -2,7 +2,7 @@ export default function SectionDivider({ number }) {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: "14px", margin: "40px 0 28px" }}>
       <span style={{
-        fontFamily: "'Courier New', monospace",
+        fontFamily: "'JetBrains Mono', monospace",
         fontSize: "0.6rem",
         color: "#f0ebe0",
         background: "#2c2416",

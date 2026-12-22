@@ -89,7 +89,7 @@ export default function DonutBlog() {
 
           background: THEME.bg,
 
-          fontFamily: "'Georgia', 'Times New Roman', serif",
+          fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
 
           color: THEME.text,
 
@@ -116,7 +116,7 @@ export default function DonutBlog() {
 
             margin: "0 auto",
 
-            padding: "60px 24px 120px",
+            padding: "96px 24px 120px",
           }}
         >
           {/* archive label */}
@@ -124,7 +124,7 @@ export default function DonutBlog() {
             style={{
               textAlign: "center",
 
-              fontFamily: "'Courier New', monospace",
+              fontFamily: "'JetBrains Mono', monospace",
 
               fontSize: "0.58rem",
 
@@ -262,7 +262,7 @@ export default function DonutBlog() {
 
                 border: `1px solid ${THEME.border}`,
 
-                fontFamily: "'Courier New', monospace",
+                fontFamily: "'JetBrains Mono', monospace",
 
                 fontSize: "0.95rem",
 
@@ -331,7 +331,7 @@ export default function DonutBlog() {
 
                 border: `1px solid ${THEME.border}`,
 
-                fontFamily: "'Courier New', monospace",
+                fontFamily: "'JetBrains Mono', monospace",
 
                 fontSize: "0.92rem",
 
@@ -421,7 +421,7 @@ export default function DonutBlog() {
 
                 border: `1px solid ${THEME.border}`,
 
-                fontFamily: "'Courier New', monospace",
+                fontFamily: "'JetBrains Mono', monospace",
 
                 fontSize: "0.92rem",
 
@@ -478,27 +478,7 @@ export default function DonutBlog() {
               borderTop: `1px solid ${THEME.border}`,
             }}
           >
-            <Ornament />
-
-            <div
-              style={{
-                textAlign: "center",
-
-                fontFamily: "'Courier New', monospace",
-
-                fontSize: "0.55rem",
-
-                letterSpacing: "0.18em",
-
-                color: THEME.subtle,
-
-                textTransform: "uppercase",
-
-                marginTop: "18px",
-              }}
-            >
-              Built out of curiosity, caffeine, and questionable maths.
-            </div>
+        
           </div>
         </div>
       </div>
