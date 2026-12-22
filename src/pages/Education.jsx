@@ -42,27 +42,40 @@ const THEME = {
   bg: "#000000",
   text: "#f5f5f5",
   muted: "#a1a1a1",
+  subtle: "#6b6b6b",
   border: "#1f1f1f",
 };
 
 
 /* ───────────────── EDUCATION DATA ───────────────── */
+// NOTE: GPA values are confirmed. Coursework, highlights, and activities below
+// are draft placeholders — update or remove before publishing.
 const EDUCATION = [
   {
-    meta: "August 2026 — May 2028",
+    meta: "August 2026 — May 2028 · Ann Arbor, MI",
     university: "University of Michigan, Ann Arbor",
     logo: umichLogo,
     title: "Master of Science in Computer Science",
-    description:
-      "",
+    gpa: "4.0 / 4.0",
+    coursework:
+      "Foundations of Artificial Intelligence, Advanced Compilers",
+    highlights: [
+      ,
+    ],
   },
   {
-    meta: "December 2021 — May 2025",
+    meta: "December 2021 — May 2025 · Surathkal, Karnataka",
     university: "National Institute of Technology Karnataka, Surathkal",
     logo: nitkLogo,
     logoStyle: { background: "#ffffff", padding: "0.08em" },
     title: "Bachelor of Technology in Information Technology",
-    description:"",
+    gpa: "3.99 / 4.0",
+    coursework:
+      "Data Structures & Algorithms, Operating Systems, Computer Networks, Compiler Design, Machine Learning, DBMS",
+    highlights: [
+      "ACM, QUIZSOC",
+      "Teaching Assitant for Foundations of Machine Learning",
+    ],
   },
 ];
 
@@ -103,7 +116,9 @@ function EducationBlock({ exp, index }) {
     <div
       ref={ref}
       style={{
-        marginBottom: 100,
+        marginBottom: 72,
+        paddingBottom: 72,
+        borderBottom: `1px solid ${THEME.border}`,
 
         opacity: visible ? 1 : 0,
 
@@ -173,43 +188,84 @@ function EducationBlock({ exp, index }) {
         <span>{exp.university}</span>
       </div>
 
-      {/* TITLE */}
-      <h2
+      {/* TITLE & GPA */}
+      <div
         style={{
-          fontSize: "1rem",
-
-          fontWeight: 500,
-
-          lineHeight: 1.5,
-
-          color: "#d4d4d4",
-
+          display: "flex",
+          alignItems: "baseline",
+          justifyContent: "space-between",
+          gap: 16,
+          flexWrap: "wrap",
           margin: "0 0 22px",
-
-          letterSpacing: "0.01em",
         }}
       >
-        {exp.title}
-      </h2>
+        <h2
+          style={{
+            fontSize: "1rem",
+            fontWeight: 500,
+            lineHeight: 1.5,
+            color: "#d4d4d4",
+            margin: 0,
+            letterSpacing: "0.01em",
+          }}
+        >
+          {exp.title}
+        </h2>
 
-      {/* DESCRIPTION */}
-      <p
-        style={{
-          margin: 0,
+        {exp.gpa && (
+          <span
+            style={{
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: "0.78rem",
+              letterSpacing: "0.08em",
+              color: THEME.muted,
+              border: `1px solid ${THEME.border}`,
+              padding: "4px 10px",
+              whiteSpace: "nowrap",
+            }}
+          >
+            GPA {exp.gpa}
+          </span>
+        )}
+      </div>
 
-          maxWidth: 580,
+      {/* HIGHLIGHTS */}
+      {exp.highlights && exp.highlights.length > 0 && (
+        <ul
+          style={{
+            margin: 0,
+            paddingLeft: 18,
+            maxWidth: 640,
+            fontSize: "1rem",
+            lineHeight: 1.85,
+            color: THEME.muted,
+            fontWeight: 400,
+          }}
+        >
+          {exp.highlights.map((item, i) => (
+            <li key={i} style={{ marginBottom: 10 }}>
+              {item}
+            </li>
+          ))}
+        </ul>
+      )}
 
-          fontSize: "1rem",
-
-          lineHeight: 1.95,
-
-          color: THEME.muted,
-
-          fontWeight: 400,
-        }}
-      >
-        {exp.description}
-      </p>
+      {/* COURSEWORK */}
+      {exp.coursework && (
+        <div
+          style={{
+            marginTop: 18,
+            maxWidth: 640,
+            fontFamily: "'JetBrains Mono', monospace",
+            fontSize: "0.75rem",
+            letterSpacing: "0.06em",
+            lineHeight: 1.75,
+            color: THEME.subtle,
+          }}
+        >
+          COURSEWORK: {exp.coursework}
+        </div>
+      )}
     </div>
   );
 }
@@ -250,33 +306,6 @@ export default function EducationPage() {
           {EDUCATION.map((exp, i) => (
             <EducationBlock key={i} exp={exp} index={i} />
           ))}
-
-          {/* FOOTER NOTE */}
-          <div
-            style={{
-              marginTop: 120,
-
-              paddingTop: 40,
-
-              borderTop: `1px solid ${THEME.border}`,
-
-              maxWidth: 560,
-            }}
-          >
-            <p
-              style={{
-                margin: 0,
-
-                fontSize: "1rem",
-
-                lineHeight: 1.9,
-
-                color: THEME.muted,
-              }}
-            >
-
-            </p>
-          </div>
         </div>
       </div>
     </>

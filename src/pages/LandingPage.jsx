@@ -322,13 +322,7 @@ export default function LandingPage() {
                   data tooling used by dozens of engineering teams.
                 </p>
 
-                {/* <p style={{ margin: 0 }}>
-                  Before that, I completed my B.Tech in Information Technology
-                  at NITK Surathkal. I enjoy working on backend systems, AI
-                  agents, and the occasional math-heavy side project just to see
-                  how things work from scratch. Feel free to look around or
-                  reach out if you&apos;d like to chat.
-                </p> */}
+  
               </div>
 
               {/* STATS
@@ -407,19 +401,9 @@ export default function LandingPage() {
                         marginBottom: 6,
                       }}
                     >
-                      AI Agents &amp; Backend Systems
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: "'JetBrains Mono', monospace",
-                        fontSize: "0.68rem",
-                        letterSpacing: "0.12em",
-                        textTransform: "uppercase",
-                        color: THEME.muted,
-                      }}
-                    >
                       View Experience
                     </div>
+                  
                   </div>
                 </Link>
 
@@ -465,19 +449,9 @@ export default function LandingPage() {
                         marginBottom: 6,
                       }}
                     >
-                      Experiments &amp; Technical Writing
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: "'JetBrains Mono', monospace",
-                        fontSize: "0.68rem",
-                        letterSpacing: "0.12em",
-                        textTransform: "uppercase",
-                        color: THEME.muted,
-                      }}
-                    >
                       Explore Projects
                     </div>
+     
                   </div>
                 </Link>
               </div>
