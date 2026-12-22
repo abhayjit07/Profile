@@ -5,6 +5,7 @@ const NAV_LINKS = [
   { label: "Experience", path: "/projects" },
   { label: "Education", path: "/education" },
   { label: "Projects", path: "/funprojects" },
+  { label: "Beyond", path: "/beyond" },
   { label: "Contact", path: "/contact" },
 ];
 

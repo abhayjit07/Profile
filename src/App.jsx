@@ -13,6 +13,7 @@ import DonutBlog from "./FunProjects/DonutBlog/donut";
 import ExperiencePage from "./pages/ExperiencePage";
 import EducationPage from "./pages/Education";
 import ContactPage from "./pages/ContactPage";
+import BeyondPage from "./pages/BeyondPage";
 
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
           <Route path="/projects" element={<ExperiencePage />} />
           <Route path="/funprojects" element={<FunProjects />} />
           <Route path="/education" element={<EducationPage />} />
+          <Route path="/beyond" element={<BeyondPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/FunProjects/donut" element={<DonutBlog />} />
         </Routes>
