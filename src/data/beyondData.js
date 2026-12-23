@@ -1,3 +1,7 @@
+import sportsImg from "../assets/sports.jpg";
+import guitarImg from "../assets/guitar.jpg";
+import moviesImg from "../assets/movies.jpg";
+
 // Draft placeholder content — swap in your real hobbies, text, and imported photos anytime.
 export const HOBBIES = [
   {
@@ -7,7 +11,7 @@ export const HOBBIES = [
     paragraphs: [],
     highlights: [],
     images: [
-      { src: null, label: "Add photo 01" }, // e.g., { src: sportsImg1, label: "Match day" }
+      { src: sportsImg, label: "Sports" },
       { src: null, label: "Add photo 02" },
       { src: null, label: "Add photo 03" },
     ],
@@ -19,7 +23,7 @@ export const HOBBIES = [
     paragraphs: [],
     highlights: [],
     images: [
-      { src: null, label: "Add photo 01" },
+      { src: moviesImg, label: "Entertainment" },
       { src: null, label: "Add photo 02" },
     ],
   },
@@ -30,7 +34,7 @@ export const HOBBIES = [
     paragraphs: [],
     highlights: [],
     images: [
-      { src: null, label: "Add photo 01" },
+      { src: guitarImg, label: "Music" },
       { src: null, label: "Add photo 02" },
     ],
   },
