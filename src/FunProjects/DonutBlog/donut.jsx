@@ -1,4 +1,6 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 
 import SectionDivider from "./helpers/sectoindivider";
 import Section from "./helpers/section";
@@ -117,6 +119,21 @@ export default function DonutBlog() {
             padding: "96px 24px 120px",
           }}
         >
+          <Link
+            to="/funprojects"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              color: THEME.muted,
+              textDecoration: "none",
+              fontSize: "0.9rem",
+              marginBottom: 32,
+            }}
+          >
+            <ArrowLeft size={16} /> Back to Projects
+          </Link>
+
           {/* archive label */}
           <div
             style={{

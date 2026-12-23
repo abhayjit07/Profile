@@ -48,7 +48,7 @@ const THEME = {
 /* ───────────────── EXPERIENCE DATA ───────────────── */
 const EXPERIENCES = [
   {
-    meta: "Jul 2025 — Aug 2026 · Chennai, Tamil Nadu",
+    meta: "Jul 2025 — Aug 2026 ",
     company: "PayPal",
     logo: paypalLogo,
     title: "Software Engineer",
@@ -61,7 +61,7 @@ const EXPERIENCES = [
   },
 
   {
-    meta: "May 2024 — Aug 2024 · Hyderabad, Telangana",
+    meta: "May 2024 — Aug 2024",
     company: "PayPal",
     logo: paypalLogo,
     title: "Software Engineer Intern",

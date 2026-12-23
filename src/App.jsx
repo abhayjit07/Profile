@@ -14,6 +14,9 @@ import ExperiencePage from "./pages/ExperiencePage";
 import EducationPage from "./pages/Education";
 import ContactPage from "./pages/ContactPage";
 import BeyondPage from "./pages/BeyondPage";
+import SportsPage from "./BeyondPages/SportsPage";
+import EntertainmentPage from "./BeyondPages/EntertainmentPage";
+import MusicPage from "./BeyondPages/MusicPage";
 
 
 function App() {
@@ -27,6 +30,9 @@ function App() {
           <Route path="/funprojects" element={<FunProjects />} />
           <Route path="/education" element={<EducationPage />} />
           <Route path="/beyond" element={<BeyondPage />} />
+          <Route path="/beyond/sports" element={<SportsPage />} />
+          <Route path="/beyond/entertainment" element={<EntertainmentPage />} />
+          <Route path="/beyond/music" element={<MusicPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/FunProjects/donut" element={<DonutBlog />} />
         </Routes>

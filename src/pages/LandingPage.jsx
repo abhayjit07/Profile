@@ -35,13 +35,12 @@ const GLOBAL_STYLE = `
 
   .sawad-shell {
     max-width: 1180px;
-    min-height: 100vh;
     margin: 0 auto;
     padding: 112px 32px 64px;
     display: grid;
     grid-template-columns: 330px minmax(0, 1fr);
     gap: 68px;
-    align-items: center;
+    align-items: stretch;
   }
 
   .sawad-sidebar {
@@ -285,7 +284,15 @@ export default function LandingPage() {
           <ProfileCard />
 
           {/* RIGHT COLUMN */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 48 }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              height: "100%",
+              gap: 48,
+            }}
+          >
             {/* HERO */}
             <section style={{ animation: "fadeUp 0.6s ease 0.1s both" }}>
 
@@ -357,104 +364,6 @@ export default function LandingPage() {
                 ))}
               </div> */}
 
-              {/* TWO FEATURE BENTO CARDS */}
-              <div className="sawad-bento">
-                <Link
-                  to="/projects"
-                  className="sawad-card-hover"
-                  style={{
-                    background: THEME.surfaceAlt,
-                    color: THEME.text,
-                    border: `1px solid ${THEME.border}`,
-                    borderRadius: 18,
-                    padding: "26px 24px",
-                    textDecoration: "none",
-                    minHeight: 180,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "flex-start",
-                    }}
-                  >
-                    <Layers size={24} strokeWidth={1.75} color={THEME.text} />
-                    <ArrowUpRight
-                      size={18}
-                      strokeWidth={1.75}
-                      color={THEME.subtle}
-                    />
-                  </div>
-
-                  <div>
-                    <div
-                      style={{
-                        fontSize: "1.12rem",
-                        fontWeight: 700,
-                        letterSpacing: "-0.02em",
-                        textTransform: "uppercase",
-                        lineHeight: 1.2,
-                        marginBottom: 6,
-                      }}
-                    >
-                      View Experience
-                    </div>
-                  
-                  </div>
-                </Link>
-
-                <Link
-                  to="/funprojects"
-                  className="sawad-card-hover"
-                  style={{
-                    background: THEME.surfaceAlt,
-                    color: THEME.text,
-                    border: `1px solid ${THEME.border}`,
-                    borderRadius: 18,
-                    padding: "26px 24px",
-                    textDecoration: "none",
-                    minHeight: 180,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "flex-start",
-                    }}
-                  >
-                    <Code2 size={24} strokeWidth={1.75} color={THEME.text} />
-                    <ArrowUpRight
-                      size={18}
-                      strokeWidth={1.75}
-                      color={THEME.subtle}
-                    />
-                  </div>
-
-                  <div>
-                    <div
-                      style={{
-                        fontSize: "1.12rem",
-                        fontWeight: 700,
-                        letterSpacing: "-0.02em",
-                        textTransform: "uppercase",
-                        lineHeight: 1.2,
-                        marginBottom: 6,
-                      }}
-                    >
-                      Explore Projects
-                    </div>
-     
-                  </div>
-                </Link>
-              </div>
             </section>
 
             {/* FOOTER */}

@@ -1,5 +1,7 @@
-import { BookOpen, Coffee, Headphones } from "lucide-react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import NavBar from "../components/NavBar";
+import { HOBBIES } from "../data/beyondData";
 
 /* ───────────────── GLOBAL STYLE ───────────────── */
 const GLOBAL_STYLE = `
@@ -35,96 +37,158 @@ const GLOBAL_STYLE = `
     }
   }
 
-  .beyond-tile {
+  .beyond-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 36px;
-    align-items: center;
-    background: #141414;
-    border: 1px solid #1f1f1f;
-    border-radius: 20px;
-    padding: 24px;
-    transition: border-color 0.25s ease, transform 0.25s ease;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
   }
 
-  .beyond-tile:hover {
-    border-color: #3a3a3a;
-    transform: translateY(-2px);
+  .beyond-tile--0 {
+    grid-column: span 12;
+    height: 440px;
   }
 
-  .beyond-tile--reverse {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  .beyond-tile--1 {
+    grid-column: span 7;
+    height: 380px;
   }
 
-  .beyond-tile--reverse .beyond-tile-media {
-    order: 2;
-  }
-
-  .beyond-tile--reverse .beyond-tile-copy {
-    order: 1;
+  .beyond-tile--2 {
+    grid-column: span 5;
+    height: 380px;
   }
 
   @media (max-width: 760px) {
-    .beyond-tile,
-    .beyond-tile--reverse {
-      grid-template-columns: 1fr;
-      gap: 24px;
-      padding: 20px;
-    }
-
-    .beyond-tile--reverse .beyond-tile-media {
-      order: 1;
-    }
-
-    .beyond-tile--reverse .beyond-tile-copy {
-      order: 2;
+    .beyond-tile--0,
+    .beyond-tile--1,
+    .beyond-tile--2 {
+      grid-column: span 12;
+      height: 340px;
     }
   }
 `;
 
-/* ───────────────── THEME ───────────────── */
 const THEME = {
   bg: "#000000",
   text: "#f5f5f5",
   muted: "#a1a1a1",
   subtle: "#6b6b6b",
-  border: "#1f1f1f",
 };
 
-/* ───────────────── DATA ───────────────── */
-// NOTE: Draft placeholder content — swap in your real hobbies, text, and imported photos anytime.
-const HOBBIES = [
-  {
-    icon: Coffee,
-    tag: "01 · Fuel",
-    title: "Sports",
-    description:
-      "Draft: Trying local coffee spots, dialing in a morning brew, and pretending caffeine counts as a debugging tool. Replace this with whatever you actually enjoy most.",
-    image: null, // e.g., import coffeeImg from "../assets/coffee.jpg"
-    imageLabel: "Add photo 01",
-  },
-  {
-    icon: BookOpen,
-    tag: "02 · Reading",
-    title: "Entertainment",
-    description:
-      "Draft: Tech history, math curiosities, sci-fi, and late-night Wikipedia deep dives. Replace this with your favorite reads, topics, or hobbies.",
-    image: null,
-    imageLabel: "Add photo 02",
-  },
-  {
-    icon: Headphones,
-    tag: "03 · Soundtrack",
-    title: "Music",
-    description:
-      "Draft: Always curating playlists for coding sessions, long walks, and flights. Replace this with whatever keeps you energized outside of work.",
-    image: null,
-    imageLabel: "Add photo 03",
-  },
-];
+function BeyondTile({ item, index }) {
+  const [hovered, setHovered] = useState(false);
+  const cover = item.images?.[0];
 
+  return (
+    <Link
+      to={`/beyond/${item.slug}`}
+      className={`beyond-tile--${index % 3}`}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        position: "relative",
+        display: "block",
+        overflow: "hidden",
+        borderRadius: "4px",
+        background: "#0b0b0b",
+        border: "1px solid rgba(255,255,255,0.04)",
+        textDecoration: "none",
+        color: "inherit",
+        transform: hovered ? "translateY(-3px)" : "translateY(0px)",
+        transition: "transform 0.5s ease, box-shadow 0.5s ease",
+        boxShadow: hovered
+          ? "0 20px 60px rgba(0,0,0,0.7)"
+          : "0 10px 30px rgba(0,0,0,0.45)",
+      }}
+    >
+      {/* BACKGROUND IMAGE */}
+      {cover?.src ? (
+        <img
+          src={cover.src}
+          alt={cover.label || item.title}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transform: hovered ? "scale(1.03)" : "scale(1)",
+            transition: "transform 1.2s ease",
+            filter: "brightness(0.72)",
+          }}
+        />
+      ) : (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <span
+            style={{
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: "0.7rem",
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              color: THEME.subtle,
+            }}
+          >
+            {cover?.label || "Add cover photo"}
+          </span>
+        </div>
+      )}
 
-/* ───────────────── PAGE ───────────────── */
+      {/* GRADIENT OVERLAY */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "linear-gradient(to top, rgba(0,0,0,0.92), rgba(0,0,0,0.18) 55%, rgba(0,0,0,0.04))",
+        }}
+      />
+
+      {/* OVERLAID CONTENT */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 28,
+          left: 28,
+          right: 28,
+          transform: hovered ? "translateY(-4px)" : "translateY(0px)",
+          transition: "transform 0.35s ease",
+        }}
+      >
+        <h2
+          style={{
+            margin: "0 0 8px",
+            fontSize: "1.5rem",
+            fontWeight: 600,
+            letterSpacing: "-0.02em",
+            color: THEME.text,
+          }}
+        >
+          {item.title}
+        </h2>
+
+        <p
+          style={{
+            margin: 0,
+            fontSize: "0.95rem",
+            lineHeight: 1.6,
+            color: THEME.muted,
+          }}
+        >
+          {item.teaser}
+        </p>
+      </div>
+    </Link>
+  );
+}
+
 export default function BeyondPage() {
   return (
     <>
@@ -153,8 +217,6 @@ export default function BeyondPage() {
           <section
             style={{ animation: "fadeUp 0.6s ease both", marginBottom: 48 }}
           >
-
-
             <p
               style={{
                 margin: 0,
@@ -164,130 +226,18 @@ export default function BeyondPage() {
                 color: THEME.muted,
               }}
             >
-
               OFF THE CLOCK
             </p>
           </section>
 
-          {/* THREE FULL-WIDTH ALTERNATING TILES */}
+          {/* CARD GRID */}
           <section
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 28,
-              marginBottom: 80,
-              animation: "fadeUp 0.6s ease 0.1s both",
-            }}
+            className="beyond-grid"
+            style={{ animation: "fadeUp 0.6s ease 0.1s both" }}
           >
-            {HOBBIES.map((item, idx) => {
-              const Icon = item.icon;
-              const isReversed = idx === 1;
-
-              return (
-                <article
-                  key={item.title}
-                  className={`beyond-tile${isReversed ? " beyond-tile--reverse" : ""}`}
-                >
-                  {/* PHOTO SLOT */}
-                  <div
-                    className="beyond-tile-media"
-                    style={{
-                      width: "100%",
-                      aspectRatio: "4 / 3",
-                      borderRadius: 14,
-                      background: "#0b0b0b",
-                      border: item.image ? "none" : "1px dashed #2a2a2a",
-                      overflow: "hidden",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    {item.image ? (
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        style={{
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "cover",
-                          display: "block",
-                        }}
-                      />
-                    ) : (
-                      <span
-                        style={{
-                          fontFamily: "'JetBrains Mono', monospace",
-                          fontSize: "0.7rem",
-                          letterSpacing: "0.14em",
-                          textTransform: "uppercase",
-                          color: THEME.subtle,
-                        }}
-                      >
-                        {item.imageLabel}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* TEXT */}
-                  <div
-                    className="beyond-tile-copy"
-                    style={{
-                      padding: "8px 16px",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 16,
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 10,
-                      }}
-                    >
-                      <Icon size={18} strokeWidth={1.6} color={THEME.muted} />
-                      <span
-                        style={{
-                          fontFamily: "'JetBrains Mono', monospace",
-                          fontSize: "0.7rem",
-                          letterSpacing: "0.14em",
-                          textTransform: "uppercase",
-                          color: THEME.subtle,
-                        }}
-                      >
-                        {item.tag}
-                      </span>
-                    </div>
-
-                    <h2
-                      style={{
-                        margin: 0,
-                        fontSize: "clamp(1.5rem, 3vw, 2.1rem)",
-                        fontWeight: 600,
-                        letterSpacing: "-0.03em",
-                        lineHeight: 1.15,
-                        color: THEME.text,
-                      }}
-                    >
-                      {item.title}
-                    </h2>
-
-                    <p
-                      style={{
-                        margin: 0,
-                        maxWidth: 500,
-                        fontSize: "1rem",
-                        lineHeight: 1.8,
-                        color: THEME.muted,
-                      }}
-                    >
-                      {item.description}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
+            {HOBBIES.map((item, idx) => (
+              <BeyondTile key={item.slug} item={item} index={idx} />
+            ))}
           </section>
         </main>
       </div>
